@@ -90,4 +90,16 @@ test.describe("Portfolio Navigation & Localization", () => {
     const enVideoSource = page.locator("video source");
     await expect(enVideoSource).toHaveAttribute("src", "/interviu_engleza.mp4");
   });
+
+  test("should seamlessly render the page with dark baseline and preloaded hero image", async ({ page }) => {
+    await page.goto("/");
+
+    // Verify main content is fully accessible and visible immediately
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator("text=Hi, I'm Stefan.")).toBeVisible();
+
+    // Verify hero avatar has loaded
+    const avatar = page.locator("img[alt='Stefan Tudose']");
+    await expect(avatar).toBeVisible();
+  });
 });

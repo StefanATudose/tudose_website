@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { ArrowRight, ChevronLeft, ChevronRight } from "@/app/components/ui/Icons";
 
 interface CarouselSlide {
   src: string;
@@ -132,7 +133,7 @@ export function TechVectorSection({ lang = "en" }: TechVectorSectionProps) {
                 className="inline-flex items-center gap-3 px-8 py-4 bg-black text-white rounded-full font-semibold hover:bg-gray-800 transition-all shadow-lg hover:shadow-xl text-center"
               >
                 <span>{isRo ? "Testează asistentul live" : "Try the live assistant"}</span>
-                <i className="fas fa-arrow-right text-sm"></i>
+                <ArrowRight className="w-4 h-4" />
               </a>
             </div>
           </div>
@@ -149,7 +150,6 @@ export function TechVectorSection({ lang = "en" }: TechVectorSectionProps) {
                   fill
                   className="object-contain"
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  priority
                 />
               </div>
 
@@ -167,7 +167,7 @@ export function TechVectorSection({ lang = "en" }: TechVectorSectionProps) {
                   className="w-12 h-12 rounded-full border border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 flex items-center justify-center text-gray-800 transition-all shadow-sm"
                   aria-label="Previous image"
                 >
-                  <i className="fas fa-chevron-left"></i>
+                  <ChevronLeft className="w-5 h-5" />
                 </button>
 
                 <div className="flex gap-2.5">
@@ -186,7 +186,7 @@ export function TechVectorSection({ lang = "en" }: TechVectorSectionProps) {
                   className="w-12 h-12 rounded-full border border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 flex items-center justify-center text-gray-800 transition-all shadow-sm"
                   aria-label="Next image"
                 >
-                  <i className="fas fa-chevron-right"></i>
+                  <ChevronRight className="w-5 h-5" />
                 </button>
               </div>
 

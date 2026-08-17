@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Navbar, Footer } from "@/app/components/sections";
+import { ArrowLeft, ChevronLeft, ChevronRight, Mail, Home } from "@/app/components/ui/Icons";
 
 type MediaCategory = "app" | "dashboard";
 
@@ -143,7 +144,7 @@ export default function FlorinGoldGymCaseStudy() {
             href="/"
             className="inline-flex items-center gap-2 text-white/50 hover:text-white transition-colors text-sm font-medium group"
           >
-            <i className="fas fa-arrow-left text-xs group-hover:-translate-x-1 transition-transform"></i>
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             <span>Back to Main Page</span>
           </Link>
         </div>
@@ -304,7 +305,6 @@ export default function FlorinGoldGymCaseStudy() {
                       fill
                       className="object-cover"
                       sizes="(max-width: 640px) 240px, (max-width: 768px) 300px, 340px"
-                      priority
                     />
                   </div>
                   <div className="absolute top-4 sm:top-5 left-1/2 -translate-x-1/2 w-20 sm:w-28 h-3.5 sm:h-4 bg-black rounded-full z-20 border border-white/5"></div>
@@ -319,7 +319,6 @@ export default function FlorinGoldGymCaseStudy() {
                       fill
                       className="object-contain"
                       sizes="(max-width: 768px) 100vw, 85vw"
-                      priority
                     />
                   </div>
                 </div>
@@ -344,7 +343,7 @@ export default function FlorinGoldGymCaseStudy() {
                   className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-white/20 hover:border-white hover:bg-white/10 flex items-center justify-center text-white transition-all cursor-pointer shrink-0"
                   aria-label="Previous slide"
                 >
-                  <i className="fas fa-chevron-left text-xs sm:text-sm"></i>
+                  <ChevronLeft className="w-4 h-4" />
                 </button>
 
                 <div className="flex gap-1.5 sm:gap-2 overflow-x-auto max-w-[180px] sm:max-w-none py-1">
@@ -367,7 +366,7 @@ export default function FlorinGoldGymCaseStudy() {
                   className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#DB5F32] hover:bg-[#c25026] flex items-center justify-center text-white transition-all shadow-lg hover:scale-105 cursor-pointer shrink-0"
                   aria-label="Next slide"
                 >
-                  <i className="fas fa-chevron-right text-xs sm:text-sm"></i>
+                  <ChevronRight className="w-4 h-4" />
                 </button>
               </div>
             </div>
@@ -433,14 +432,14 @@ export default function FlorinGoldGymCaseStudy() {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#DB5F32] text-white rounded-full font-semibold hover:bg-[#c25026] transition-all shadow-lg hover:shadow-xl text-center"
             >
               <span>Get in Touch</span>
-              <i className="fas fa-envelope text-sm"></i>
+              <Mail className="w-4 h-4" />
             </a>
             <Link
               href="/"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 border border-white/15 hover:border-white/35 text-white rounded-full font-semibold hover:bg-white/10 transition-all text-center"
             >
               <span>Return Home</span>
-              <i className="fas fa-home text-sm"></i>
+              <Home className="w-4 h-4" />
             </Link>
           </div>
         </section>

@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import { ArrowRight } from "@/app/components/ui/Icons";
 
 interface KaizenSectionProps {
   lang?: "en" | "ro";
@@ -102,7 +103,7 @@ export function KaizenSection({ lang = "en" }: KaizenSectionProps) {
                 className="inline-flex items-center gap-3 px-8 py-4 bg-white text-black rounded-full font-semibold hover:bg-gray-100 transition-all shadow-lg hover:shadow-xl text-center"
               >
                 <span>{isRo ? "Vezi proiectul startup" : "Visit my startup"}</span>
-                <i className="fas fa-arrow-right text-sm"></i>
+                <ArrowRight className="w-4 h-4" />
               </a>
             </div>
           </div>
@@ -127,7 +128,6 @@ export function KaizenSection({ lang = "en" }: KaizenSectionProps) {
                   fill
                   className="object-cover object-top"
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  priority
                 />
               </div>
             </div>

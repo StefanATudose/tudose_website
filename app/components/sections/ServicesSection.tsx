@@ -1,4 +1,5 @@
 import React from "react";
+import { Sitemap, Robot, Lightbulb, ArrowRight } from "@/app/components/ui/Icons";
 
 interface ServicesSectionProps {
   lang?: "en" | "ro";
@@ -33,7 +34,7 @@ export function ServicesSection({ lang = "en" }: ServicesSectionProps) {
           {/* Card 1 */}
           <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-6 md:p-8 hover:border-white/20 hover:bg-white/10 transition-all duration-300 flex flex-col items-center text-center group shadow-xl">
             <div className="w-14 h-14 rounded-2xl bg-purple-500/20 flex items-center justify-center text-purple-300 mb-6 group-hover:scale-110 transition-transform duration-300">
-              <i className="fas fa-sitemap text-2xl"></i>
+              <Sitemap className="w-7 h-7" />
             </div>
             <h3 className="text-white font-bold text-2xl mb-4">
               {isRo ? "Arhitectură Software Fiabilă" : "Reliable Software Architecture"}
@@ -55,7 +56,7 @@ export function ServicesSection({ lang = "en" }: ServicesSectionProps) {
           {/* Card 2 */}
           <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-6 md:p-8 hover:border-white/20 hover:bg-white/10 transition-all duration-300 flex flex-col items-center text-center group shadow-xl">
             <div className="w-14 h-14 rounded-2xl bg-blue-500/20 flex items-center justify-center text-blue-300 mb-6 group-hover:scale-110 transition-transform duration-300">
-              <i className="fas fa-robot text-2xl"></i>
+              <Robot className="w-7 h-7" />
             </div>
             <h3 className="text-white font-bold text-2xl mb-4">
               {isRo ? "Automatizarea Proceselor de Business" : "Business Process Automation"}
@@ -82,7 +83,7 @@ export function ServicesSection({ lang = "en" }: ServicesSectionProps) {
           {/* Card 3 */}
           <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-6 md:p-8 hover:border-white/20 hover:bg-white/10 transition-all duration-300 flex flex-col items-center text-center group shadow-xl">
             <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 flex items-center justify-center text-emerald-300 mb-6 group-hover:scale-110 transition-transform duration-300">
-              <i className="fas fa-lightbulb text-2xl"></i>
+              <Lightbulb className="w-7 h-7" />
             </div>
             <h3 className="text-white font-bold text-2xl mb-4">
               {isRo ? "Consultanță Tehnică & Audit" : "Technical Advisory & Consulting"}
@@ -114,7 +115,7 @@ export function ServicesSection({ lang = "en" }: ServicesSectionProps) {
             className="inline-flex items-center gap-3 px-8 py-4 bg-white text-[#0a1628] rounded-full font-semibold hover:bg-gray-100 transition-all shadow-lg hover:shadow-xl text-center"
           >
             <span>{isRo ? "Hai să discutăm despre proiectul tău" : "Let's discuss your project"}</span>
-            <i className="fas fa-arrow-right text-sm"></i>
+            <ArrowRight className="w-4 h-4" />
           </a>
         </div>
       </div>

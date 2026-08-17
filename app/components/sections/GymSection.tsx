@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight } from "@/app/components/ui/Icons";
 
 interface GymSectionProps {
   lang?: "en" | "ro";
@@ -26,7 +27,6 @@ export function GymSection({ lang = "en" }: GymSectionProps) {
                   fill
                   className="object-cover"
                   sizes="(max-width: 768px) 100vw, 30vw"
-                  priority
                 />
               </div>
               {/* Device camera cutout */}
@@ -104,7 +104,7 @@ export function GymSection({ lang = "en" }: GymSectionProps) {
                 className="inline-flex items-center gap-3 px-8 py-4 bg-white text-black rounded-full font-semibold hover:bg-gray-100 transition-all shadow-lg hover:shadow-xl text-center"
               >
                 <span>{isRo ? "Citește studiul de caz" : "Read the case study"}</span>
-                <i className="fas fa-arrow-right text-sm"></i>
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>

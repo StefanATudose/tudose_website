@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Navbar, Footer } from "@/app/components/sections";
+import { ArrowLeft, ChevronLeft, ChevronRight, Mail, Home } from "@/app/components/ui/Icons";
 
 type MediaCategory = "app" | "dashboard";
 
@@ -143,7 +144,7 @@ export default function RomanianFlorinGoldGymCaseStudy() {
             href="/ro"
             className="inline-flex items-center gap-2 text-white/50 hover:text-white transition-colors text-sm font-medium group"
           >
-            <i className="fas fa-arrow-left text-xs group-hover:-translate-x-1 transition-transform"></i>
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             <span>Înapoi la Pagina Principală</span>
           </Link>
         </div>
@@ -302,7 +303,6 @@ export default function RomanianFlorinGoldGymCaseStudy() {
                       fill
                       className="object-cover"
                       sizes="(max-width: 640px) 240px, (max-width: 768px) 300px, 340px"
-                      priority
                     />
                   </div>
                   <div className="absolute top-4 sm:top-5 left-1/2 -translate-x-1/2 w-20 sm:w-28 h-3.5 sm:h-4 bg-black rounded-full z-20 border border-white/5"></div>
@@ -317,7 +317,6 @@ export default function RomanianFlorinGoldGymCaseStudy() {
                       fill
                       className="object-contain"
                       sizes="(max-width: 768px) 100vw, 85vw"
-                      priority
                     />
                   </div>
                 </div>
@@ -342,7 +341,7 @@ export default function RomanianFlorinGoldGymCaseStudy() {
                   className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-white/20 hover:border-white hover:bg-white/10 flex items-center justify-center text-white transition-all cursor-pointer shrink-0"
                   aria-label="Slide-ul anterior"
                 >
-                  <i className="fas fa-chevron-left text-xs sm:text-sm"></i>
+                  <ChevronLeft className="w-4 h-4" />
                 </button>
 
                 <div className="flex gap-1.5 sm:gap-2 overflow-x-auto max-w-[180px] sm:max-w-none py-1">
@@ -350,10 +349,11 @@ export default function RomanianFlorinGoldGymCaseStudy() {
                     <button
                       key={idx}
                       onClick={() => setCurrentSlideIndex(idx)}
-                      className={`h-2 sm:h-2.5 rounded-full transition-all cursor-pointer ${idx === currentSlideIndex
+                      className={`h-2 sm:h-2.5 rounded-full transition-all cursor-pointer ${
+                        idx === currentSlideIndex
                           ? "bg-[#DB5F32] w-6 sm:w-8"
                           : "bg-white/20 w-2 sm:w-2.5 hover:bg-white/40"
-                        }`}
+                      }`}
                       aria-label={`Mergi la slide-ul ${idx + 1}`}
                     ></button>
                   ))}
@@ -364,7 +364,7 @@ export default function RomanianFlorinGoldGymCaseStudy() {
                   className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#DB5F32] hover:bg-[#c25026] flex items-center justify-center text-white transition-all shadow-lg hover:scale-105 cursor-pointer shrink-0"
                   aria-label="Slide-ul următor"
                 >
-                  <i className="fas fa-chevron-right text-xs sm:text-sm"></i>
+                  <ChevronRight className="w-4 h-4" />
                 </button>
               </div>
             </div>
@@ -430,14 +430,14 @@ export default function RomanianFlorinGoldGymCaseStudy() {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#DB5F32] text-white rounded-full font-semibold hover:bg-[#c25026] transition-all shadow-lg hover:shadow-xl text-center"
             >
               <span>Contactează-mă</span>
-              <i className="fas fa-envelope text-sm"></i>
+              <Mail className="w-4 h-4" />
             </a>
             <Link
               href="/ro"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 border border-white/15 hover:border-white/35 text-white rounded-full font-semibold hover:bg-white/10 transition-all text-center"
             >
               <span>Înapoi Acasă</span>
-              <i className="fas fa-home text-sm"></i>
+              <Home className="w-4 h-4" />
             </Link>
           </div>
         </section>

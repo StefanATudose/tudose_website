@@ -25,12 +25,51 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <head>
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossOrigin="anonymous" referrerPolicy="no-referrer" />
+        <style
+          dangerouslySetInnerHTML={{
+            __html: `
+              html {
+                visibility: hidden;
+                opacity: 0;
+                background-color: #0a1628;
+              }
+              html.ready {
+                visibility: visible;
+                opacity: 1;
+                transition: opacity 0.15s ease-in;
+              }
+            `,
+          }}
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                function reveal() {
+                  document.documentElement.classList.add('ready');
+                }
+                if (document.readyState === 'interactive' || document.readyState === 'complete') {
+                  reveal();
+                } else {
+                  document.addEventListener('DOMContentLoaded', reveal);
+                }
+                setTimeout(reveal, 300);
+              })();
+            `,
+          }}
+        />
+        <noscript>
+          <style
+            dangerouslySetInnerHTML={{
+              __html: `html { visibility: visible !important; opacity: 1 !important; }`,
+            }}
+          />
+        </noscript>
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0a1628] text-white`}
       >
         {children}
       </body>

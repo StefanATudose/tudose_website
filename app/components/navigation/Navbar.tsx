@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Menu, Close } from "@/app/components/ui/Icons";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -153,7 +154,7 @@ export function Navbar() {
             className={`focus:outline-none transition-colors duration-300 ${isLight ? 'text-black/70 hover:text-black' : 'text-white/70 hover:text-white'}`}
             aria-label="Toggle Menu"
           >
-            <i className={`fas ${isOpen ? 'fa-times' : 'fa-bars'} text-xl`}></i>
+            {isOpen ? <Close className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>

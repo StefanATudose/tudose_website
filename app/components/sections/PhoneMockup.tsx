@@ -3,12 +3,22 @@ import { appUsageData } from "@/app/data";
 
 function AppUsageItem({ item }: { item: AppUsageItemType }) {
   const isBlocked = item.app.toLowerCase().includes("blocked");
-  const iconClass = isBlocked ? "fas fa-lock text-white text-sm" : "fas fa-brain text-white text-sm";
   
   return (
     <div className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl p-3">
-      <div className={`w-8 h-8 ${item.color} rounded-lg flex items-center justify-center`}>
-        <i className={iconClass}></i>
+      <div className={`w-8 h-8 ${item.color} rounded-lg flex items-center justify-center text-white`}>
+        {isBlocked ? (
+          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+        ) : (
+          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+            <path d="M12 2a4 4 0 0 1 4 4c0 1.5-.8 2.8-2 3.5v2.5h-4V9.5C8.8 8.8 8 7.5 8 6a4 4 0 0 1 4-4z" />
+            <path d="M9 18h6" />
+            <path d="M10 22h4" />
+          </svg>
+        )}
       </div>
       <div className="flex-1">
         <p className="text-white text-xs font-medium">{item.app}</p>
@@ -36,8 +46,11 @@ export function PhoneMockup() {
               <p className="text-white text-sm font-semibold text-center mb-4">Today&apos;s Screen Time</p>
               <div className="text-center mb-6">
                 <p className="text-4xl font-extrabold text-white">3h 40m</p>
-                <p className="text-emerald-400 text-xs mt-1">
-                  <i className="fas fa-arrow-down mr-1"></i>
+                <p className="text-emerald-400 text-xs mt-1 flex items-center justify-center gap-1">
+                  <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                    <path d="m19 14-7 7-7-7" />
+                    <path d="M12 3v18" />
+                  </svg>
                   64% reduction
                 </p>
               </div>

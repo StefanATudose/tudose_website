@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ArrowRight, Calendar } from "@/app/components/ui/Icons";
 
 interface HeroSectionProps {
   lang?: "en" | "ro";
@@ -56,14 +57,14 @@ export function HeroSection({ lang = "en" }: HeroSectionProps) {
                 className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#7c3aed] text-white rounded-xl font-semibold hover:bg-[#6d28d9] transition-all shadow-lg shadow-purple-500/20 text-sm md:text-base border border-transparent"
               >
                 <span>{isRo ? "Explorează Proiectele" : "Explore My Work"}</span>
-                <i className="fas fa-arrow-right text-xs"></i>
+                <ArrowRight className="w-4 h-4" />
               </a>
               <a
                 href="mailto:contact@stefantudose.com"
                 className="inline-flex items-center gap-2 px-6 py-3.5 border border-white/20 text-white/90 rounded-xl font-medium hover:bg-white/5 transition-all text-sm md:text-base"
               >
                 <span>{isRo ? "Programează o discuție" : "Book a Discovery Call"}</span>
-                <i className="fas fa-calendar-alt text-xs"></i>
+                <Calendar className="w-4 h-4" />
               </a>
             </div>
           </div>

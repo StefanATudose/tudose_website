@@ -1,3 +1,5 @@
+import { Mail, LinkedIn } from "@/app/components/ui/Icons";
+
 interface FooterProps {
   lang?: "en" | "ro";
 }
@@ -43,20 +45,20 @@ export function Footer({ lang = "en" }: FooterProps) {
                 href="mailto:contact@stefantudose.com"
                 className="flex items-center gap-3 px-6 py-3 bg-white/10 rounded-full text-white hover:bg-white/20 transition-colors"
               >
-                <i className="fas fa-envelope text-purple-400"></i>
+                <Mail className="w-5 h-5 text-purple-400" />
                 <span>contact@stefantudose.com</span>
               </a>
 
               {/* Social links */}
               <div className="flex items-center gap-3">
                 <a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/alexandru-stefan-tudose"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-[#0077b5] transition-colors"
                   title="LinkedIn"
                 >
-                  <i className="fab fa-linkedin-in text-lg"></i>
+                  <LinkedIn className="w-5 h-5" />
                 </a>
               </div>
             </div>
