@@ -44,7 +44,7 @@ export function GymSection({ lang = "en" }: GymSectionProps) {
           <div className="lg:col-span-7 lg:order-2 order-1 space-y-8">
             <h2 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
               {isRo
-                ? "De ce poți avea încredere în mine: Software-ul meu nu își permite să se oprească."
+                ? "De ce poți avea încredere în mine: Software-ul meu nu își permite să eșueze."
                 : "Why you can trust me: My software can't afford to fail."}
             </h2>
 

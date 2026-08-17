@@ -61,7 +61,7 @@ test.describe("Portfolio Navigation & Localization", () => {
     await expect(page.locator("text=Salut, sunt Stefan.")).toBeVisible();
     await expect(page.locator("text=Serviciile Mele")).toBeVisible();
     await expect(page.locator("text=Cum te pot ajuta: Integrează AI în afacerea ta.")).toBeVisible();
-    await expect(page.locator("text=De ce poți avea încredere în mine: Software-ul meu nu își permite să se oprească.")).toBeVisible();
+    await expect(page.locator("text=De ce poți avea încredere în mine: Software-ul meu nu își permite să eșueze.")).toBeVisible();
 
     // 5. Click the Romanian case study CTA
     const roGymLink = page.locator("a[href='/ro/florin-gold-gym']");
