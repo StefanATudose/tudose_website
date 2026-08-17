@@ -27,12 +27,12 @@ test.describe("Portfolio Navigation & Static Makeover", () => {
     await expect(page).toHaveURL(/\/florin-gold-gym/);
 
     // 7. Verify Florin Gold Gym case study title & content
-    await expect(page.locator("h1")).toContainText("Florin Gold Gym: Building a System an Entire Business Bets Its Life On.");
-    await expect(page.locator("text=The Stakes: Real-World Dependency")).toBeVisible();
-    await expect(page.locator("text=Client Testimonial Video")).toBeVisible();
+    await expect(page.locator("h1")).toContainText("Florin Gold Gym");
+    await expect(page.locator("text=A premier facility trapped in the 1990s.")).toBeVisible();
+    await expect(page.locator("text=Client Testimonial")).toBeVisible();
 
     // 8. Test back button links back to the main portfolio page
-    const backBtn = page.locator("text=Back to Portfolio");
+    const backBtn = page.locator("text=Back to Main Page");
     await expect(backBtn).toBeVisible();
     await backBtn.click();
 

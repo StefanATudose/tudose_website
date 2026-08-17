@@ -13,7 +13,7 @@ export function HeroSection() {
         <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-purple-400/5 rounded-full blur-2xl animate-float" style={{ animationDelay: "2s" }}></div>
       </div>
 
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[90%] md:w-[70%] lg:w-full lg:max-w-[750px] xl:max-w-[900px] h-[55vh] sm:h-[65vh] lg:h-[90vh] xl:h-[95vh] z-0 opacity-30 lg:opacity-100 pointer-events-none flex items-end justify-center">
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[380px] sm:w-[480px] md:w-[600px] lg:w-full lg:max-w-[750px] xl:max-w-[900px] h-[55vh] sm:h-[65vh] lg:h-[90vh] xl:h-[95vh] z-0 opacity-30 lg:opacity-100 pointer-events-none flex items-end justify-center">
         <div className="relative w-full h-full flex items-end justify-center">
           {/* Ambient Glow behind the avatar */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-purple-500/20 rounded-full blur-3xl z-0 pointer-events-none"></div>
@@ -22,7 +22,8 @@ export function HeroSection() {
             src="/tudose2.png"
             alt="Stefan Tudose"
             fill
-            sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 750px, 900px"
+            className="object-contain object-bottom"
+            sizes="(max-width: 640px) 380px, (max-width: 768px) 480px, (max-width: 1024px) 600px, (max-width: 1280px) 750px, 900px"
             priority
           />
         </div>
