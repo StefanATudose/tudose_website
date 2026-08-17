@@ -9,32 +9,36 @@ This document describes the high-level architecture and structure of the persona
 *   **Language**: TypeScript
 
 ## Project Structure
-The website is structured using Next.js App Router, split between the main homepage, a dedicated case study sub-route, modular UI sections, and type configurations.
+The website is structured using Next.js App Router, split between the main English homepage, the Romanian localized homepage (`/ro`), dedicated case study sub-routes (`/florin-gold-gym` and `/ro/florin-gold-gym`), modular UI sections, and type configurations.
 
 ```mermaid
 graph TD
-    A[app/ Root] --> B[Homepage Route: app/page.tsx]
-    A --> C[Case Study Route: app/florin-gold-gym/page.tsx]
-    A --> D[Layout: app/layout.tsx]
-    A --> E[Components: app/components/sections/]
-    A --> F[Data: app/data/index.ts]
-    A --> G[Types: app/types/index.ts]
+    A[app/ Root] --> B[EN Homepage Route: app/page.tsx]
+    A --> C[RO Homepage Route: app/ro/page.tsx]
+    A --> D[EN Case Study: app/florin-gold-gym/page.tsx]
+    A --> E[RO Case Study: app/ro/florin-gold-gym/page.tsx]
+    A --> F[Layout: app/layout.tsx]
+    A --> G[Components: app/components/]
+    A --> H[Data: app/data/index.ts]
+    A --> I[Types: app/types/index.ts]
 ```
 
 ### Key Directories & Files
 
 *   **`app/layout.tsx`**: Defines the global HTML wrapper, meta tags, and global CSS imports.
-*   **`app/page.tsx`**: Serves as the main coordinator for the landing page sections (Server Component).
-*   **`app/florin-gold-gym/page.tsx`**: Dedicated case study page with gym-themed dark styling, local React-state carousel slider, and video container mockup.
+*   **`app/page.tsx`**: Serves as the main coordinator for the English landing page sections.
+*   **`app/ro/page.tsx`**: Serves as the coordinator for the Romanian landing page sections.
+*   **`app/florin-gold-gym/page.tsx`**: Dedicated English case study page with gym-themed dark styling, interactive carousel, and English testimonial video (`/interviu_engleza.mp4`).
+*   **`app/ro/florin-gold-gym/page.tsx`**: Dedicated Romanian case study page with full Romanian copy, translated carousel slides, and Romanian testimonial video (`/interviu_romana.mp4`).
 *   **`app/components/navigation/`**: Navigation items:
-    *   `Navbar.tsx`: Minimalist, transparent client-side navbar with a responsive mobile drawer menu and anchor smooth-scrolling links.
-*   **`app/components/sections/`**: Modular layout blocks:
-    *   `HeroSection.tsx`: Responsive 3-column split layout (Title on top-right, Subheading/CTAs on bottom-left, large bottom-anchored avatar centered).
-    *   `ServicesSection.tsx`: Houses the three consulting pillars with centered contents directly below the Hero.
-    *   `TechVectorSection.tsx`: Showcases the custom AI RAG capability (What I Can Build).
-    *   `GymSection.tsx`: Highlights the mission-critical check-in & payment suite (Experience in Delivery).
-    *   `KaizenSection.tsx`: Details startup lessons and business consultation values (Business Background).
+    *   `Navbar.tsx`: Minimalist, transparent client-side navbar with a responsive mobile drawer menu, language detection (`usePathname`), localized anchor links, and a persistent `EN | RO` language switcher.
+*   **`app/components/sections/`**: Modular layout blocks supporting `lang="en" | "ro"`:
+    *   `HeroSection.tsx`: Responsive 3-column split layout with fixed container widths on smaller screens for aspect ratio preservation.
+    *   `ServicesSection.tsx`: Houses the three consulting pillars with centered contents.
+    *   `TechVectorSection.tsx`: Showcases custom AI RAG capabilities and interactive slide gallery.
+    *   `GymSection.tsx`: Highlights the mission-critical check-in & payment suite with direct case study link.
+    *   `KaizenSection.tsx`: Details startup lessons and business consultation values.
     *   `PhoneMockup.tsx`: Sleek, dark distraction-free phone UI mockup displaying Kaizen screen metrics.
-    *   `Footer.tsx`: Cleaned contact footer with the avatar image removed and contact mail standardized.
+    *   `Footer.tsx`: Cleaned contact footer with standardized contact mail and bilingual copyright.
 *   **`app/data/index.ts`**: Static copywriting data, subtitles, tags, and mockup details.
-*   **`app/types/index.ts`**: TypeScript type safety definitions (e.g. `Project`, `AppUsageItem`).
+*   **`app/types/index.ts`**: TypeScript type safety definitions.

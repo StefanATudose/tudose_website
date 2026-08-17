@@ -1,7 +1,13 @@
 import React from "react";
 import Image from "next/image";
 
-export function KaizenSection() {
+interface KaizenSectionProps {
+  lang?: "en" | "ro";
+}
+
+export function KaizenSection({ lang = "en" }: KaizenSectionProps) {
+  const isRo = lang === "ro";
+
   return (
     <section id="kaizen" className="py-24 bg-linear-to-r from-[#0a1628] via-[#1e3a5f] to-[#6b21a8] relative overflow-hidden">
       {/* Background decorations */}
@@ -15,41 +21,78 @@ export function KaizenSection() {
           {/* Content Side */}
           <div className="lg:col-span-6 space-y-8 text-left">
             <h2 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
-              Why you need a consultant with real business experience.
+              {isRo
+                ? "De ce ai nevoie de un consultant cu experiență reală în afaceri."
+                : "Why you need a consultant with real business experience."}
             </h2>
 
-            <div className="space-y-6 text-white/90 font-medium leading-relaxed text-lg md:text-xl">
-              <p>
-                Building my own startup taught me a <strong>lesson I wish I&apos;d learned sooner</strong>.
-              </p>
-              <p>
-                We built a polished product <strong>before proving anyone actually wanted it</strong>.
-              </p>
-              <p>
-                Our marketing reached tens of thousands of people.
-              </p>
-              <p>
-                <strong>Almost nobody downloaded the app.</strong>
-              </p>
-              <p>
-                That&apos;s when I realized <strong>great software can&apos;t fix the wrong idea</strong>.
-              </p>
-              <p>
-                Since then, I&apos;ve approached every project differently.
-              </p>
-              <p>
-                I challenge assumptions, question features, and focus on what creates <strong>real business value</strong> before writing more code.
-              </p>
-              <p>
-                Because every unnecessary feature <strong>costs time, money, and momentum</strong>.
-              </p>
-              <p>
-                I don&apos;t just build what you ask for.
-              </p>
-              <p>
-                I help you build <strong>what your business actually needs</strong>.
-              </p>
-            </div>
+            {isRo ? (
+              <div className="space-y-6 text-white/90 font-medium leading-relaxed text-lg md:text-xl">
+                <p>
+                  Propriul meu startup m-a învățat o <strong>lecție pe care mi-aș fi dorit să o învăț mai devreme</strong>.
+                </p>
+                <p>
+                  Am construit un produs impecabil din punct de vedere tehnic <strong>înainte de a valida dacă oamenii chiar au nevoie de el</strong>.
+                </p>
+                <p>
+                  Marketingul nostru a ajuns la zeci de mii de oameni.
+                </p>
+                <p>
+                  <strong>Aproape nimeni nu a descărcat aplicația.</strong>
+                </p>
+                <p>
+                  Atunci am înțeles că un <strong>software excepțional nu poate salva o idee nepotrivită</strong>.
+                </p>
+                <p>
+                  De atunci, abordez fiecare proiect dintr-o perspectivă diferită.
+                </p>
+                <p>
+                  Testez ipotezele, pun la îndoială funcționalitățile inutile și mă concentrez pe ceea ce aduce <strong>valoare reală afacerii</strong> înainte de a scrie cod.
+                </p>
+                <p>
+                  Pentru că fiecare funcționalitate nenecesară <strong>costă timp, bani și energie</strong>.
+                </p>
+                <p>
+                  Nu construiesc doar ceea ce mi se cere.
+                </p>
+                <p>
+                  Te ajut să construiești <strong>ceea ce are cu adevărat nevoie afacerea ta</strong>.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-6 text-white/90 font-medium leading-relaxed text-lg md:text-xl">
+                <p>
+                  Building my own startup taught me a <strong>lesson I wish I&apos;d learned sooner</strong>.
+                </p>
+                <p>
+                  We built a polished product <strong>before proving anyone actually wanted it</strong>.
+                </p>
+                <p>
+                  Our marketing reached tens of thousands of people.
+                </p>
+                <p>
+                  <strong>Almost nobody downloaded the app.</strong>
+                </p>
+                <p>
+                  That&apos;s when I realized <strong>great software can&apos;t fix the wrong idea</strong>.
+                </p>
+                <p>
+                  Since then, I&apos;ve approached every project differently.
+                </p>
+                <p>
+                  I challenge assumptions, question features, and focus on what creates <strong>real business value</strong> before writing more code.
+                </p>
+                <p>
+                  Because every unnecessary feature <strong>costs time, money, and momentum</strong>.
+                </p>
+                <p>
+                  I don&apos;t just build what you ask for.
+                </p>
+                <p>
+                  I help you build <strong>what your business actually needs</strong>.
+                </p>
+              </div>
+            )}
 
             <div className="pt-6">
               <a
@@ -58,7 +101,7 @@ export function KaizenSection() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 px-8 py-4 bg-white text-black rounded-full font-semibold hover:bg-gray-100 transition-all shadow-lg hover:shadow-xl text-center"
               >
-                <span>Visit my startup</span>
+                <span>{isRo ? "Vezi proiectul startup" : "Visit my startup"}</span>
                 <i className="fas fa-arrow-right text-sm"></i>
               </a>
             </div>
@@ -90,7 +133,9 @@ export function KaizenSection() {
             </div>
             {/* Description underneath */}
             <p className="text-white text-xs text-center mt-6 max-w-sm leading-relaxed">
-              The homepage of Kaizen, a project built with startup principles, unit economics, and real-world distribution in mind.
+              {isRo
+                ? "Pagina principală a proiectului Kaizen, construit pe baza principiilor de startup, unit economics și distribuție reală."
+                : "The homepage of Kaizen, a project built with startup principles, unit economics, and real-world distribution in mind."}
             </p>
           </div>
         </div>

@@ -1,6 +1,12 @@
 import React from "react";
 
-export function ServicesSection() {
+interface ServicesSectionProps {
+  lang?: "en" | "ro";
+}
+
+export function ServicesSection({ lang = "en" }: ServicesSectionProps) {
+  const isRo = lang === "ro";
+
   return (
     <section id="services" className="py-24 bg-[#0a1628] border-b border-white/5 relative overflow-hidden">
       {/* Background decoration */}
@@ -13,10 +19,12 @@ export function ServicesSection() {
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight mb-6">
-            Services I Offer
+            {isRo ? "Serviciile Mele" : "Services I Offer"}
           </h2>
           <p className="text-lg md:text-xl text-white/80 font-light leading-relaxed">
-            Tailored engineering and consulting to help your business operate more efficiently, scale securely, and avoid costly mistakes.
+            {isRo
+              ? "Dezvoltare software și consultanță tehnică adaptată pentru ca afacerea ta să opereze mai eficient, să scaleze în siguranță și să evite greșelile costisitoare."
+              : "Tailored engineering and consulting to help your business operate more efficiently, scale securely, and avoid costly mistakes."}
           </p>
         </div>
 
@@ -27,13 +35,19 @@ export function ServicesSection() {
             <div className="w-14 h-14 rounded-2xl bg-purple-500/20 flex items-center justify-center text-purple-300 mb-6 group-hover:scale-110 transition-transform duration-300">
               <i className="fas fa-sitemap text-2xl"></i>
             </div>
-            <h3 className="text-white font-bold text-2xl mb-4">Reliable Software Architecture</h3>
+            <h3 className="text-white font-bold text-2xl mb-4">
+              {isRo ? "Arhitectură Software Fiabilă" : "Reliable Software Architecture"}
+            </h3>
             <div className="text-white/80 text-base md:text-lg font-medium leading-relaxed space-y-4 flex-grow">
               <p>
-                Build software that is easy to maintain and fast to extend.
+                {isRo
+                  ? "Construiesc software ușor de întreținut și rapid de extins."
+                  : "Build software that is easy to maintain and fast to extend."}
               </p>
               <p>
-                Ensure your platform is ready to grow with your business.
+                {isRo
+                  ? "Mă asigur că platforma ta este pregătită să crească odată cu afacerea."
+                  : "Ensure your platform is ready to grow with your business."}
               </p>
             </div>
           </div>
@@ -43,16 +57,24 @@ export function ServicesSection() {
             <div className="w-14 h-14 rounded-2xl bg-blue-500/20 flex items-center justify-center text-blue-300 mb-6 group-hover:scale-110 transition-transform duration-300">
               <i className="fas fa-robot text-2xl"></i>
             </div>
-            <h3 className="text-white font-bold text-2xl mb-4">Business Process Automation</h3>
+            <h3 className="text-white font-bold text-2xl mb-4">
+              {isRo ? "Automatizarea Proceselor de Business" : "Business Process Automation"}
+            </h3>
             <div className="text-white/80 text-base md:text-lg font-medium leading-relaxed space-y-4 flex-grow">
               <p>
-                Stop wasting billable hours on repetitive admin tasks.
+                {isRo
+                  ? "Nu mai pierde ore plătite pe sarcini administrative repetitive."
+                  : "Stop wasting billable hours on repetitive admin tasks."}
               </p>
               <p>
-                I connect your existing tools and build smart data-retrieval systems.
+                {isRo
+                  ? "Conectez instrumentele existente și construiesc sisteme inteligente de extragere a datelor."
+                  : "I connect your existing tools and build smart data-retrieval systems."}
               </p>
               <p>
-                Empower your team to focus exclusively on high-value work.
+                {isRo
+                  ? "Oferă echipei tale libertatea de a se concentra pe munca cu impact real."
+                  : "Empower your team to focus exclusively on high-value work."}
               </p>
             </div>
           </div>
@@ -62,16 +84,24 @@ export function ServicesSection() {
             <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 flex items-center justify-center text-emerald-300 mb-6 group-hover:scale-110 transition-transform duration-300">
               <i className="fas fa-lightbulb text-2xl"></i>
             </div>
-            <h3 className="text-white font-bold text-2xl mb-4">Technical Advisory & Consulting</h3>
+            <h3 className="text-white font-bold text-2xl mb-4">
+              {isRo ? "Consultanță Tehnică & Audit" : "Technical Advisory & Consulting"}
+            </h3>
             <div className="text-white/80 text-base md:text-lg font-medium leading-relaxed space-y-4 flex-grow">
               <p>
-                Get straightforward, jargon-free advice.
+                {isRo
+                  ? "Primești sfaturi directe, fără jargon tehnic inutil."
+                  : "Get straightforward, jargon-free advice."}
               </p>
               <p>
-                Evaluate software investments and plan your digital strategy.
+                {isRo
+                  ? "Evaluează investițiile în tehnologie și planifică-ți strategia digitală."
+                  : "Evaluate software investments and plan your digital strategy."}
               </p>
               <p>
-                Avoid costly technical mistakes and lock-ins.
+                {isRo
+                  ? "Evită deciziile tehnice greșite și blocajele costisitoare."
+                  : "Avoid costly technical mistakes and lock-ins."}
               </p>
             </div>
           </div>
@@ -83,7 +113,7 @@ export function ServicesSection() {
             href="mailto:contact@stefantudose.com"
             className="inline-flex items-center gap-3 px-8 py-4 bg-white text-[#0a1628] rounded-full font-semibold hover:bg-gray-100 transition-all shadow-lg hover:shadow-xl text-center"
           >
-            <span>Let&apos;s discuss your project</span>
+            <span>{isRo ? "Hai să discutăm despre proiectul tău" : "Let's discuss your project"}</span>
             <i className="fas fa-arrow-right text-sm"></i>
           </a>
         </div>

@@ -1,4 +1,10 @@
-export function Footer() {
+interface FooterProps {
+  lang?: "en" | "ro";
+}
+
+export function Footer({ lang = "en" }: FooterProps) {
+  const isRo = lang === "ro";
+
   return (
     <footer id="contact" className="bg-[#0a1628] py-20 relative overflow-hidden">
       {/* Background decorations */}
@@ -13,17 +19,23 @@ export function Footer() {
           <div className="text-center mb-12">
             {/* Name and title */}
             <h3 className="text-3xl font-bold text-white mb-2">A. Stefan Tudose</h3>
-            <p className="text-white/80 text-lg mb-6">AI Automation Consultant</p>
+            <p className="text-white/80 text-lg mb-6">
+              {isRo ? "Consultant Automatizări AI & Software" : "AI Automation Consultant"}
+            </p>
 
             {/* Tagline */}
             <p className="text-white/60 max-w-md mx-auto text-sm font-light">
-              Helping businesses build reliable software and make sense of technology. Let&apos;s chat.
+              {isRo
+                ? "Ajut companiile să construiască software fiabil și să valorifice tehnologia. Hai să stăm de vorbă."
+                : "Helping businesses build reliable software and make sense of technology. Let's chat."}
             </p>
           </div>
 
           {/* Contact section */}
           <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10 mb-12">
-            <h4 className="text-white font-semibold text-lg mb-6 text-center">Get in Touch</h4>
+            <h4 className="text-white font-semibold text-lg mb-6 text-center">
+              {isRo ? "Contactează-mă" : "Get in Touch"}
+            </h4>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
               {/* Email */}
@@ -53,7 +65,9 @@ export function Footer() {
           {/* Bottom bar */}
           <div className="flex justify-center pt-8 border-t border-white/10">
             <p className="text-white/40 text-sm text-center">
-              © {new Date().getFullYear()} Tudose. All rights reserved.
+              {isRo
+                ? `© ${new Date().getFullYear()} Tudose. Toate drepturile rezervate.`
+                : `© ${new Date().getFullYear()} Tudose. All rights reserved.`}
             </p>
           </div>
         </div>

@@ -2,7 +2,13 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 
-export function GymSection() {
+interface GymSectionProps {
+  lang?: "en" | "ro";
+}
+
+export function GymSection({ lang = "en" }: GymSectionProps) {
+  const isRo = lang === "ro";
+
   return (
     <section id="gym" className="py-24 bg-[#121318] text-white relative overflow-hidden">
       {/* Background radial accent */}
@@ -28,46 +34,76 @@ export function GymSection() {
             </div>
             {/* Description underneath */}
             <p className="text-white text-xs text-center mt-6 max-w-xs leading-relaxed">
-              The custom-built mobile app used by gym members to purchase subscriptions, book classes, and trigger entry turnstiles.
+              {isRo
+                ? "Aplicația mobilă personalizată folosită de membrii sălii pentru achiziționarea abonamentelor, programarea claselor și deschiderea turnichetilor."
+                : "The custom-built mobile app used by gym members to purchase subscriptions, book classes, and trigger entry turnstiles."}
             </p>
           </div>
 
           {/* Copy Side (Right on desktop) */}
           <div className="lg:col-span-7 lg:order-2 order-1 space-y-8">
             <h2 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
-              Why you can trust me: My software can&apos;t afford to fail.
+              {isRo
+                ? "De ce poți avea încredere în mine: Software-ul meu nu își permite să se oprească."
+                : "Why you can trust me: My software can't afford to fail."}
             </h2>
 
-            <div className="space-y-6 text-white/90 font-medium leading-relaxed text-lg md:text-xl">
-              <p>
-                Anyone can make a prototype with AI.
-              </p>
-              <p>
-                I build <strong>reliable software</strong> that businesses depend on every day.
-              </p>
-              <p>
-                For <strong>Florin Gold Gym</strong>, I built the entire digital platform: the admin portal, mobile apps, payments, bookings, and access control.
-              </p>
-              <p>
-                <strong>500+ members</strong> rely on it every month.
-              </p>
-              <p>
-                If it goes down, <strong>payments stop, operations stall</strong>, and members can&apos;t get inside.
-              </p>
-              <p>
-                So I built it for <strong>reliability from day one</strong>.
-              </p>
-              <p>
-                That&apos;s the <strong>standard I bring to every project</strong>.
-              </p>
-            </div>
+            {isRo ? (
+              <div className="space-y-6 text-white/90 font-medium leading-relaxed text-lg md:text-xl">
+                <p>
+                  Oricine poate crea un prototip folosind AI.
+                </p>
+                <p>
+                  Eu construiesc <strong>software fiabil</strong> pe care afacerile se bazează în fiecare zi.
+                </p>
+                <p>
+                  Pentru <strong>Florin Gold Gym</strong>, am dezvoltat întreaga platformă digitală: portalul de administrare, aplicațiile mobile, plățile, rezervările și controlul accesului.
+                </p>
+                <p>
+                  Peste <strong>500 de membri</strong> se bazează pe acest sistem lunar.
+                </p>
+                <p>
+                  Dacă sistemul pică, <strong>plățile se opresc, operațiunile se blochează</strong> și membrii nu pot intra în sală.
+                </p>
+                <p>
+                  De aceea, l-am proiectat pentru <strong>stabilitate absolută încă din prima zi</strong>.
+                </p>
+                <p>
+                  Acesta este <strong>standardul pe care îl aduc în fiecare proiect</strong>.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-6 text-white/90 font-medium leading-relaxed text-lg md:text-xl">
+                <p>
+                  Anyone can make a prototype with AI.
+                </p>
+                <p>
+                  I build <strong>reliable software</strong> that businesses depend on every day.
+                </p>
+                <p>
+                  For <strong>Florin Gold Gym</strong>, I built the entire digital platform: the admin portal, mobile apps, payments, bookings, and access control.
+                </p>
+                <p>
+                  <strong>500+ members</strong> rely on it every month.
+                </p>
+                <p>
+                  If it goes down, <strong>payments stop, operations stall</strong>, and members can&apos;t get inside.
+                </p>
+                <p>
+                  So I built it for <strong>reliability from day one</strong>.
+                </p>
+                <p>
+                  That&apos;s the <strong>standard I bring to every project</strong>.
+                </p>
+              </div>
+            )}
 
             <div className="pt-6">
               <Link
-                href="/florin-gold-gym"
+                href={isRo ? "/ro/florin-gold-gym" : "/florin-gold-gym"}
                 className="inline-flex items-center gap-3 px-8 py-4 bg-white text-black rounded-full font-semibold hover:bg-gray-100 transition-all shadow-lg hover:shadow-xl text-center"
               >
-                <span>Read the case study</span>
+                <span>{isRo ? "Citește studiul de caz" : "Read the case study"}</span>
                 <i className="fas fa-arrow-right text-sm"></i>
               </Link>
             </div>

@@ -74,51 +74,36 @@ npx playwright test --ui
 
 ---
 
-## E2E Test Example: Navigation & Static Makeover
+## E2E Test Example: Navigation & Localization
 
-Our primary E2E test file (`tests/navigation.spec.ts`) verifies the structure of the personal portfolio website and links:
+Our primary E2E test file (`tests/navigation.spec.ts`) verifies the structure of the personal portfolio website, bilingual routing, and video assets:
 
 ```typescript
 import { test, expect } from "@playwright/test";
 
-test.describe("Portfolio Navigation & Static Makeover", () => {
-  test("should render the home page copy and navigate to Florin Gold Gym case study", async ({ page }) => {
-    // 1. Visit the home page
+test.describe("Portfolio Navigation & Localization", () => {
+  test("should render the English home page copy and navigate to Florin Gold Gym case study", async ({ page }) => {
     await page.goto("/");
-
-    // 2. Verify homepage headline and humbler, business-focused copy
     await expect(page.locator("h1")).toContainText("Turn manual tasks into seamless, automated workflows.");
     await expect(page.locator("text=Hi, I'm Stefan.")).toBeVisible();
-    await expect(page.locator("text=I translate complex technical problems into simple, reliable software solutions for growing businesses.")).toBeVisible();
 
-    // 3. Verify that the three projects are present in the list
-    await expect(page.locator("text=TechVector").first()).toBeVisible();
-    await expect(page.locator("text=Florin Gold Gym").first()).toBeVisible();
-    await expect(page.locator("text=Kaizen").first()).toBeVisible();
-
-    // 4. Verify that Kaizen startup story has its own repurposed section
-    await expect(page.locator("text=Why you need a consultant with real business experience.")).toBeVisible();
-
-    // 5. Navigate to the Florin Gold Gym page by clicking the project card
     const florinGymLink = page.locator("a[href='/florin-gold-gym']");
-    await expect(florinGymLink).toBeVisible();
     await florinGymLink.click();
-
-    // 6. Verify URL has changed to /florin-gold-gym
     await expect(page).toHaveURL(/\/florin-gold-gym/);
+    await expect(page.locator("video source")).toHaveAttribute("src", "/interviu_engleza.mp4");
+  });
 
-    // 7. Verify Florin Gold Gym case study title & content
-    await expect(page.locator("h1")).toContainText("Florin Gold Gym");
-    await expect(page.locator("text=A premier facility trapped in the 1990s.")).toBeVisible();
-    await expect(page.locator("text=Client Testimonial")).toBeVisible();
+  test("should switch to Romanian version via navbar and verify Romanian page & video", async ({ page }) => {
+    await page.goto("/");
+    const roSwitch = page.locator("nav a[aria-label='Schimbă în Română']");
+    await roSwitch.click();
+    await expect(page).toHaveURL(/\/ro$/);
+    await expect(page.locator("h1")).toContainText("Transformă sarcinile manuale în fluxuri de lucru automatizate.");
 
-    // 8. Test back button links back to the main portfolio page
-    const backBtn = page.locator("text=Back to Main Page");
-    await expect(backBtn).toBeVisible();
-    await backBtn.click();
-
-    // 9. Verify we are back on the homepage
-    await expect(page).toHaveURL(/\/$/);
+    const roGymLink = page.locator("a[href='/ro/florin-gold-gym']");
+    await roGymLink.click();
+    await expect(page).toHaveURL(/\/ro\/florin-gold-gym/);
+    await expect(page.locator("video source")).toHaveAttribute("src", "/interviu_romana.mp4");
   });
 });
 ```

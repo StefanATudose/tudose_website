@@ -8,10 +8,15 @@ interface CarouselSlide {
   description: string;
 }
 
-export function TechVectorSection() {
-  const [activeSlide, setActiveSlide] = useState(0);
+interface TechVectorSectionProps {
+  lang?: "en" | "ro";
+}
 
-  const slides: CarouselSlide[] = [
+export function TechVectorSection({ lang = "en" }: TechVectorSectionProps) {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const isRo = lang === "ro";
+
+  const slidesEn: CarouselSlide[] = [
     {
       src: "/images/techvector-1.png",
       description: "The homepage of TechVector, my custom AI research assistant which answers questions based on all Techcrunch articles posted since 2026.",
@@ -30,6 +35,27 @@ export function TechVectorSection() {
     }
   ];
 
+  const slidesRo: CarouselSlide[] = [
+    {
+      src: "/images/techvector-1.png",
+      description: "Pagina principală TechVector, asistentul meu AI care răspunde la întrebări pe baza tuturor articolelor TechCrunch publicate din 2026 până în prezent.",
+    },
+    {
+      src: "/images/techvector-2.png",
+      description: "Caută direct articolul de care ai nevoie, în limbaj natural. TechVector îl va găsi pentru tine în câteva secunde.",
+    },
+    {
+      src: "/images/techvector-3.png",
+      description: "Citește rezumate ale celor mai recente articole TechCrunch și adresează întrebări pentru detalii suplimentare.",
+    },
+    {
+      src: "/images/techvector-4.png",
+      description: "Adresează întrebări generale asupra întregului set de date și primește un răspuns direct cu link-uri către articolele sursă.",
+    }
+  ];
+
+  const slides = isRo ? slidesRo : slidesEn;
+
   const handlePrevSlide = () => {
     setActiveSlide((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
   };
@@ -45,32 +71,58 @@ export function TechVectorSection() {
           {/* Copy Side */}
           <div className="lg:col-span-6 space-y-8">
             <h2 className="text-4xl md:text-5xl font-extrabold text-black tracking-tight leading-tight mb-8">
-              How I can help: Bring AI into your business.
+              {isRo ? "Cum te pot ajuta: Integrează AI în afacerea ta." : "How I can help: Bring AI into your business."}
             </h2>
 
-            <div className="space-y-6 text-gray-900 font-medium leading-relaxed text-lg md:text-xl">
-              <p>
-                AI isn&apos;t about replacing people.
-              </p>
-              <p>
-                It&apos;s about <strong>removing repetitive work</strong>.
-              </p>
-              <p>
-                I build AI systems that <strong>automate workflows</strong>, connect your existing tools, and give your team <strong>answers in seconds</strong>.
-              </p>
-              <p>
-                Think handling <strong>invoices, support tickets, CRM updates automatically</strong>.
-              </p>
-              <p>
-                Or even searching <strong>thousands of pages of internal documents</strong> with a simple question.
-              </p>
-              <p>
-                <strong>Private. Secure. Built around your business.</strong>
-              </p>
-              <p>
-                <strong>TechVector</strong> is a live example of what&apos;s possible.
-              </p>
-            </div>
+            {isRo ? (
+              <div className="space-y-6 text-gray-900 font-medium leading-relaxed text-lg md:text-xl">
+                <p>
+                  Inteligența Artificială nu este despre înlocuirea oamenilor.
+                </p>
+                <p>
+                  Este despre <strong>eliminarea muncii repetitive</strong>.
+                </p>
+                <p>
+                  Construiesc sisteme AI care <strong>automatizează fluxurile de lucru</strong>, conectează instrumentele existente și oferă echipei tale <strong>răspunsuri în câteva secunde</strong>.
+                </p>
+                <p>
+                  Gândește-te la gestionarea automată a <strong>facturilor, tichetelor de suport și actualizărilor din CRM</strong>.
+                </p>
+                <p>
+                  Sau la căutarea prin <strong>mii de pagini de documente interne</strong> printr-o simplă întrebare.
+                </p>
+                <p>
+                  <strong>Privat. Securizat. Construit special pentru afacerea ta.</strong>
+                </p>
+                <p>
+                  <strong>TechVector</strong> este un exemplu live a ceea ce este posibil.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-6 text-gray-900 font-medium leading-relaxed text-lg md:text-xl">
+                <p>
+                  AI isn&apos;t about replacing people.
+                </p>
+                <p>
+                  It&apos;s about <strong>removing repetitive work</strong>.
+                </p>
+                <p>
+                  I build AI systems that <strong>automate workflows</strong>, connect your existing tools, and give your team <strong>answers in seconds</strong>.
+                </p>
+                <p>
+                  Think handling <strong>invoices, support tickets, CRM updates automatically</strong>.
+                </p>
+                <p>
+                  Or even searching <strong>thousands of pages of internal documents</strong> with a simple question.
+                </p>
+                <p>
+                  <strong>Private. Secure. Built around your business.</strong>
+                </p>
+                <p>
+                  <strong>TechVector</strong> is a live example of what&apos;s possible.
+                </p>
+              </div>
+            )}
 
             <div className="pt-6">
               <a
@@ -79,7 +131,7 @@ export function TechVectorSection() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 px-8 py-4 bg-black text-white rounded-full font-semibold hover:bg-gray-800 transition-all shadow-lg hover:shadow-xl text-center"
               >
-                <span>Try the live assistant</span>
+                <span>{isRo ? "Testează asistentul live" : "Try the live assistant"}</span>
                 <i className="fas fa-arrow-right text-sm"></i>
               </a>
             </div>
