@@ -102,7 +102,7 @@ export function KaizenSection({ lang = "en" }: KaizenSectionProps) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 px-8 py-4 bg-white text-black rounded-full font-semibold hover:bg-gray-100 transition-all shadow-lg hover:shadow-xl text-center"
               >
-                <span>{isRo ? "Vezi proiectul startup" : "Visit my startup"}</span>
+                <span>{isRo ? "Vizitează-mi startup-ul" : "Visit my startup"}</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
             </div>

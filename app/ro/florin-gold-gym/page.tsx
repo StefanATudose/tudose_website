@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Navbar, Footer } from "@/app/components/sections";
 import { ArrowLeft, ChevronLeft, ChevronRight, Mail, Home } from "@/app/components/ui/Icons";
+import { CircularProgress } from "@/app/components/ui/CircularProgress";
 
 type MediaCategory = "app" | "dashboard";
 
@@ -108,9 +109,15 @@ const slides: SlideItem[] = [
 export default function RomanianFlorinGoldGymCaseStudy() {
   const [activeTab, setActiveTab] = useState<MediaCategory>("app");
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
+  const [loadedImages, setLoadedImages] = useState<Record<string, boolean>>({});
 
   const filteredSlides = slides.filter((slide) => slide.category === activeTab);
   const currentSlide = filteredSlides[currentSlideIndex] || filteredSlides[0];
+  const isImageLoaded = !!loadedImages[currentSlide.src];
+
+  const handleImageLoad = (src: string) => {
+    setLoadedImages((prev) => ({ ...prev, [src]: true }));
+  };
 
   const handleTabChange = (tab: MediaCategory) => {
     setActiveTab(tab);
@@ -273,8 +280,8 @@ export default function RomanianFlorinGoldGymCaseStudy() {
                 <button
                   onClick={() => handleTabChange("app")}
                   className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg sm:rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer text-center ${activeTab === "app"
-                      ? "bg-[#DB5F32] text-white shadow-lg"
-                      : "text-white/60 hover:text-white"
+                    ? "bg-[#DB5F32] text-white shadow-lg"
+                    : "text-white/60 hover:text-white"
                     }`}
                 >
                   Aplicație Mobilă (5 Ecrane)
@@ -282,8 +289,8 @@ export default function RomanianFlorinGoldGymCaseStudy() {
                 <button
                   onClick={() => handleTabChange("dashboard")}
                   className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg sm:rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer text-center ${activeTab === "dashboard"
-                      ? "bg-[#DB5F32] text-white shadow-lg"
-                      : "text-white/60 hover:text-white"
+                    ? "bg-[#DB5F32] text-white shadow-lg"
+                    : "text-white/60 hover:text-white"
                     }`}
                 >
                   Panou Administrare (4 Ecrane)
@@ -297,12 +304,26 @@ export default function RomanianFlorinGoldGymCaseStudy() {
                 /* Phone Frame (Responsive scaling) */
                 <div className="relative w-56 sm:w-68 md:w-80 aspect-[9/19] bg-black rounded-[2.5rem] sm:rounded-[3rem] p-2.5 sm:p-3.5 shadow-[0_20px_60px_rgba(0,0,0,0.9)] border-3 sm:border-4 border-white/15">
                   <div className="w-full h-full rounded-[2rem] sm:rounded-[2.4rem] overflow-hidden relative bg-neutral-950">
+                    {!isImageLoaded && (
+                      <div
+                        data-testid="carousel-loading-spinner"
+                        className="absolute inset-0 z-10 flex items-center justify-center bg-black/40 backdrop-blur-[2px] transition-opacity duration-200"
+                      >
+                        <div className="p-3 rounded-full bg-black/70 border border-white/10 shadow-2xl backdrop-blur-md">
+                          <CircularProgress size={36} color="#DB5F32" />
+                        </div>
+                      </div>
+                    )}
                     <Image
+                      key={currentSlide.src}
                       src={currentSlide.src}
                       alt={currentSlide.title}
                       fill
-                      className="object-cover"
+                      className={`object-cover transition-opacity duration-300 ${isImageLoaded ? "opacity-100" : "opacity-0"
+                        }`}
                       sizes="(max-width: 640px) 240px, (max-width: 768px) 300px, 340px"
+                      onLoad={() => handleImageLoad(currentSlide.src)}
+                      onError={() => handleImageLoad(currentSlide.src)}
                     />
                   </div>
                   <div className="absolute top-4 sm:top-5 left-1/2 -translate-x-1/2 w-20 sm:w-28 h-3.5 sm:h-4 bg-black rounded-full z-20 border border-white/5"></div>
@@ -311,12 +332,26 @@ export default function RomanianFlorinGoldGymCaseStudy() {
                 /* Wide Desktop Frame (Responsive scaling) */
                 <div className="relative w-full max-w-4xl aspect-[16/10] bg-black rounded-xl sm:rounded-2xl p-2 sm:p-3 shadow-[0_20px_60px_rgba(0,0,0,0.9)] border-2 sm:border-4 border-white/15">
                   <div className="w-full h-full rounded-lg sm:rounded-xl overflow-hidden relative bg-neutral-950">
+                    {!isImageLoaded && (
+                      <div
+                        data-testid="carousel-loading-spinner"
+                        className="absolute inset-0 z-10 flex items-center justify-center bg-black/40 backdrop-blur-[2px] transition-opacity duration-200"
+                      >
+                        <div className="p-3.5 rounded-full bg-black/70 border border-white/10 shadow-2xl backdrop-blur-md">
+                          <CircularProgress size={42} color="#DB5F32" />
+                        </div>
+                      </div>
+                    )}
                     <Image
+                      key={currentSlide.src}
                       src={currentSlide.src}
                       alt={currentSlide.title}
                       fill
-                      className="object-contain"
+                      className={`object-contain transition-opacity duration-300 ${isImageLoaded ? "opacity-100" : "opacity-0"
+                        }`}
                       sizes="(max-width: 768px) 100vw, 85vw"
+                      onLoad={() => handleImageLoad(currentSlide.src)}
+                      onError={() => handleImageLoad(currentSlide.src)}
                     />
                   </div>
                 </div>
@@ -349,11 +384,10 @@ export default function RomanianFlorinGoldGymCaseStudy() {
                     <button
                       key={idx}
                       onClick={() => setCurrentSlideIndex(idx)}
-                      className={`h-2 sm:h-2.5 rounded-full transition-all cursor-pointer ${
-                        idx === currentSlideIndex
+                      className={`h-2 sm:h-2.5 rounded-full transition-all cursor-pointer ${idx === currentSlideIndex
                           ? "bg-[#DB5F32] w-6 sm:w-8"
                           : "bg-white/20 w-2 sm:w-2.5 hover:bg-white/40"
-                      }`}
+                        }`}
                       aria-label={`Mergi la slide-ul ${idx + 1}`}
                     ></button>
                   ))}

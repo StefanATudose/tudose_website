@@ -7,7 +7,7 @@ test.describe("Portfolio Navigation & Localization", () => {
 
     // 2. Verify homepage headline and copy
     await expect(page.locator("h1")).toContainText("Turn manual tasks into seamless, automated workflows.");
-    await expect(page.locator("text=Hi, I'm Stefan.")).toBeVisible();
+    await expect(page.locator("text=/Hi, I'm [SȘ]tefan\\./")).toBeVisible();
     await expect(page.locator("text=I translate complex technical problems into simple, reliable software solutions for growing businesses.")).toBeVisible();
 
     // 3. Verify that the three projects are present in the list
@@ -58,7 +58,7 @@ test.describe("Portfolio Navigation & Localization", () => {
 
     // 4. Verify Romanian copywriting on home page
     await expect(page.locator("h1")).toContainText("Transformă sarcinile manuale în fluxuri de lucru automatizate.");
-    await expect(page.locator("text=Salut, sunt Stefan.")).toBeVisible();
+    await expect(page.locator("text=/Bună, sunt [SȘ]tefan\\./")).toBeVisible();
     await expect(page.locator("text=Serviciile Mele")).toBeVisible();
     await expect(page.locator("text=Cum te pot ajuta: Integrează AI în afacerea ta.")).toBeVisible();
     await expect(page.locator("text=De ce poți avea încredere în mine: Software-ul meu nu își permite să eșueze.")).toBeVisible();
@@ -96,10 +96,31 @@ test.describe("Portfolio Navigation & Localization", () => {
 
     // Verify main content is fully accessible and visible immediately
     await expect(page.locator("h1")).toBeVisible();
-    await expect(page.locator("text=Hi, I'm Stefan.")).toBeVisible();
+    await expect(page.locator("text=/Hi, I'm [SȘ]tefan\\./")).toBeVisible();
 
     // Verify hero avatar has loaded
     const avatar = page.locator("img[alt='Stefan Tudose']");
     await expect(avatar).toBeVisible();
+  });
+
+  test("should render image carousel and navigate between slides and tabs in Florin Gold Gym case study", async ({ page }) => {
+    await page.goto("/florin-gold-gym");
+
+    // Verify initial slide is visible
+    await expect(page.locator("h3", { hasText: "Dynamic QR Turnstile Check-In" })).toBeVisible();
+
+    // Click next slide
+    const nextBtn = page.locator("button[aria-label='Next slide']");
+    await nextBtn.click();
+
+    // Verify second slide title appears
+    await expect(page.locator("h3", { hasText: "Plan Selection & Onboarding" })).toBeVisible();
+
+    // Switch to Admin Dashboard tab
+    const dashTab = page.locator("button", { hasText: "Admin Dashboard" });
+    await dashTab.click();
+
+    // Verify first dashboard slide
+    await expect(page.locator("h3", { hasText: "Live Turnstile & Member Command Center" })).toBeVisible();
   });
 });

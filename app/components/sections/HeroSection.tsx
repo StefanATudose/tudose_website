@@ -42,7 +42,7 @@ export function HeroSection({ lang = "en" }: HeroSectionProps) {
           {/* Left Column (Subtitle & CTAs) - bottom-left aligned */}
           <div className="lg:col-span-3 flex flex-col justify-end items-center lg:items-start text-center lg:text-left order-3 lg:order-1 mt-8 lg:mt-0 min-h-0 lg:self-end lg:pb-0 lg:translate-y-12 relative z-10">
             <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-[2.5rem] xl:text-[2.8rem] font-bold text-white tracking-tight leading-none">
-              {isRo ? "Bună, sunt Stefan." : "Hi, I'm Stefan."}
+              {isRo ? "Bună, sunt Ștefan." : "Hi, I'm Ștefan."}
             </h2>
             <p className="text-lg sm:text-xl lg:text-xl text-purple-200/70 font-medium mt-4 max-w-sm">
               {isRo

@@ -11,12 +11,15 @@ if (typeof window !== "undefined") {
 vi.mock("next/image", () => {
   return {
     default: (props: Record<string, unknown>) => {
+      const imgProps = { ...props };
+      delete imgProps.fill;
+      delete imgProps.priority;
       // Create a standard img tag from the props passed to next/image
       return React.createElement("img", {
-        ...props,
+        ...imgProps,
         // next/image specifies src, alt, width, height, etc.
-        src: props.src as string,
-        alt: props.alt as string,
+        src: imgProps.src as string,
+        alt: imgProps.alt as string,
       });
     },
   };
