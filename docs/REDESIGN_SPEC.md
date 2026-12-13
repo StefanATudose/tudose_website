@@ -14,6 +14,7 @@ Current design and engineering reference for `stefantudose.com` (Next.js 16, Rea
 | Primary Ink | `#141413` | Headlines, primary button fill, active tab underline, media stage canvas |
 | Body Ink | `#2E2D2A` | Primary readable paragraph copy |
 | Muted Ink | `#52504C` | Secondary metadata, inactive tabs, captions, footer links |
+| Verified Accent | `#15803D` | Active SVG signal paths, reticle locks, live status indicators |
 
 ### Design & Copy Rules
 
@@ -30,13 +31,13 @@ Current design and engineering reference for `stefantudose.com` (Next.js 16, Rea
 
 ```mermaid
 flowchart TD
-    NAV["Fixed Navbar (72px, scroll progress hairline, EN / RO switcher)"]
-    S1["1. Hero (#hero, #FAF9F6): Centered editorial copy + circular portrait"]
-    S2["2. RFQ Demo (#rfq-demo, #F4F2ED): Centered intro + compact video preview opening modal"]
+    NAV["Fixed Navbar (72px, light #FAF9F6 across all routes, active-section underline, EN / RO)"]
+    S1["1. Hero (#hero, #FAF9F6): SplitHeadline reveal + CTA + circular portrait"]
+    S2["2. RFQ Demo (#rfq-demo, #F4F2ED): Centered intro + poster preview + animated modal"]
     S3["3. Client Testimonial (#proof, #FAF9F6): Split video modal + centered quote & case study CTA"]
-    S4["4. Services (#services, #F4F2ED): 3 centered cards with reserved SVG animation slots"]
-    S5["5. Work Showcase (#work, #FAF9F6): Typographic tabs + zero-layout-shift stage + lightbox modal"]
-    S6["6. Process (#process, #F4F2ED): 3 centered steps with large numbers, no box chrome"]
+    S4["4. Services (#services, #F4F2ED): 3 enlarged 4:3 cards with interactive inline SVGs"]
+    S5["5. Work Showcase (#work, #FAF9F6): Sliding layoutId tabs + zero-layout-shift stage + modal"]
+    S6["6. Process (#process, #F4F2ED): 3 staggered steps with large hover-accented numbers"]
     S7["7. Footer (#contact, #FAF9F6): Single primary CTA + bottom copy-email & LinkedIn bar"]
 
     NAV --> S1 --> S2 --> S3 --> S4 --> S5 --> S6 --> S7
@@ -56,20 +57,24 @@ flowchart TD
 - Left (`lg:col-span-7`): preview video with localized posters (`/images/florin-video-poster-en.jpg`, `/images/florin-video-poster-ro.jpg`) extracted at `00:00:16`, bottom-left Play button, opening a `max-w-5xl` modal.
 - Right (`lg:col-span-5`): centered quote (`max-w-[36ch] text-balance`), Florin Gold Gym logo and attribution, and secondary outline button linking to `/florin-gold-gym` or `/ro/florin-gold-gym`.
 
-#### 4. Services (`ServicesSection.tsx`, `#services`, `#F4F2ED`)
-- Centered headline over `grid-cols-1 lg:grid-cols-3` (`max-w-5xl`).
-- Each `#FAF9F6` matte card includes a dedicated `aspect-[16/10]` matte container (`data-svg-slot`) reserved for interactive SVG animations, followed by centered title and description. On tablet (`md`, 768px), cards lay out horizontally (SVG slot left, text right).
+#### 4. Services (`ServicesSection.tsx` + `services/`, `#services`, `#F4F2ED`)
+- Centered `SplitHeadline` over a `max-w-7xl` `grid-cols-1 lg:grid-cols-3` layout.
+- Each `#FAF9F6` matte card uses an enlarged `aspect-[4/3]` (`320px` wide on `md` tablet horizontal layout) `#F4F2ED` stage (`data-svg-slot`) hosting an interactive inline SVG (`viewBox="0 0 400 300"`), paired with centered title and description below. Hovering anywhere on a card activates its SVG.
+- Shared SVG architecture (`SvgPrimitives.tsx`): `VizStage` (dual-axis edge-fade mask), `ReticleLock` (4-corner `#15803D` targeting brackets), and `useActiveAnimation` (pauses `requestAnimationFrame` loops when offscreen via `useInView`, when `document.hidden` is true, or when `prefers-reduced-motion: reduce` is active).
+  - Card 01 (`RfqPipelineViz.tsx`): panning 6-node RFQ-to-ERP node graph on a `16x16` dot-matrix grid with branching cubic Bezier cables and traveling signal pulses. Moving the cursor across the container pans the graph smoothly from left edge (`0`) to right edge (`-212`); hovering or tapping a node highlights its connected paths and locks the reticle without pulling the node away from the cursor.
+  - Card 02 (`ProductionSystemViz.tsx`): 3D pointer-tilted (`perspective: 1100px`, damped `useSpring`) desktop dashboard paired with an overlapping mobile QR check-in mockup, live dashed sync connector, and dual reticle locks. Cycles across 3 operational pairs or locks onto any hovered/tapped pair while dimming inactive blocks (`opacity: 0.28`).
+  - Card 03 (`PrivateRagViz.tsx`): 2.5D tilted orbital retrieval system on a drafting crosshair grid with depth-sorted back/front hemisphere layers (`z = sin(theta)`), expanding query signal waves, geometric source icons, and pointer-interactive citation lock vectors.
 
 #### 5. Work Showcase (`WorkShowcaseSection.tsx`, `#work`, `#FAF9F6`)
-- Centered headline and typographic underline `role="tablist"` (`Florin Gold Gym`, `TechVector`, `Kaizen`).
+- Centered `SplitHeadline` and typographic `role="tablist"` (`Florin Gold Gym`, `TechVector`, `Kaizen`) with a Framer Motion `layoutId` sliding underline.
 - Two-column split on desktop (`lg:col-span-5` text, `lg:col-span-7` visual); on tablet and mobile, visual renders above text (`order-first lg:order-last`).
-- Unified `#141413` `aspect-[16/10]` stage across all tabs and across Dashboard and Mobile App views (0px layout shift).
-- No caption text beneath the visual. Centered navigator sits directly below the stage (`Dashboard` / `Aplicație Mobilă` typographic toggle for Gym; `< 01 / 04 >` for TechVector).
-- Clicking any visual opens a full-window lightbox modal (`max-w-6xl`, `h-[80vh]`, `object-contain`, Escape and backdrop close).
+- Unified `#141413` `aspect-[16/10]` stage across all tabs and across Dashboard and Mobile App views (0px layout shift), with `AnimatePresence` crossfade between tabs.
+- No caption text beneath the visual. Centered navigator sits directly below the stage (`Dashboard` / `Aplicație Mobilă` toggle with `layoutId` underline for Gym; `< 01 / 04 >` for TechVector).
+- Clicking any visual opens an animated `AnimatePresence` full-window lightbox modal (`max-w-6xl`, `h-[80vh]`, `object-contain`, Escape and backdrop close).
 
 #### 6. Process (`ProcessSection.tsx`, `#process`, `#F4F2ED`)
-- Text sits directly on `#F4F2ED` with no outer card border (`grid-cols-1 lg:grid-cols-3`).
-- Three centered steps with large architectural numbers (`1`, `2`, `3`):
+- Text sits directly on `#F4F2ED` with no outer card border (`grid-cols-1 lg:grid-cols-3`, staggered entrance via `StaggerContainer`).
+- Three centered steps with large architectural numbers (`1`, `2`, `3`) that brighten on card hover:
   1. Free consultation and upfront fixed project quote (ERP and inbound channel review).
   2. Build with regular progress updates (any scope addition is priced separately upfront for client approval).
   3. Production deployment and team handoff with documentation (without transferring reusable IP rights).
@@ -82,12 +87,12 @@ flowchart TD
 
 ## 3. Florin Gold Gym Case Study (`/florin-gold-gym` and `/ro/florin-gold-gym`)
 
-Implemented via the shared `FlorinCaseStudyView.tsx` component (thin wrappers in `app/florin-gold-gym/page.tsx` and `app/ro/florin-gold-gym/page.tsx`), using the same warm `#FAF9F6` / `#F4F2ED` palette and preserving the narrative arc:
+Implemented via the shared `FlorinCaseStudyView.tsx` component (thin wrappers in `app/florin-gold-gym/page.tsx` and `app/ro/florin-gold-gym/page.tsx`), using the same warm `#FAF9F6` / `#F4F2ED` palette, unified light `Navbar`, and `SplitHeadline` / `Reveal` / `StaggerContainer` motion:
 
-1. Hero (`#FAF9F6`): back link, Florin Gold Gym logo badge, `Florin Gold Gym` H1, and 2-line summary.
-2. Problem (`#F4F2ED`): facility context, handwritten cardboard pass photo (`/images/abonament_cartonas.jpeg`), and 3 unboxed pain points (3 columns on desktop, hairline-divided list on tablet and mobile).
-3. Solution (`#FAF9F6`): unboxed interactive carousel switching between `Mobile App` (5 screens) and `Admin Dashboard` (4 screens) inside a fixed-height zero-layout-shift stage with cached image loading (`CircularProgress`), symmetric outline `<` / `>` buttons, and rectangular slide indicators.
-4. Testimonial (`#F4F2ED`): centered 16:9 interview video with localized posters (`/images/florin-video-poster-en.jpg` / `ro.jpg`) and bottom-left click-to-play overlay so native controls never obscure subtitles before playback, followed by Florin's centered quote and `<Footer />`.
+1. Hero (`#FAF9F6`): back link, animated Florin Gold Gym logo badge, `SplitHeadline` `Florin Gold Gym` H1, and 2-line summary.
+2. Problem (`#F4F2ED`): `SplitHeadline` headings, facility context, handwritten cardboard pass photo (`/images/abonament_cartonas.jpeg`), and 3 staggered unboxed pain points (3 columns on desktop, hairline-divided list on tablet and mobile).
+3. Solution (`#FAF9F6`): unboxed interactive carousel switching between `Mobile App` (5 screens) and `Admin Dashboard` (4 screens) with a sliding `layoutId` active tab background inside a fixed-height zero-layout-shift stage with cached image loading (`CircularProgress`), symmetric outline `<` / `>` buttons, and rectangular slide indicators.
+4. Testimonial (`#F4F2ED`): centered 16:9 interview video with localized posters (`/images/florin-video-poster-en.jpg` / `ro.jpg`) and bottom-left click-to-play overlay (hover scale feedback) so native controls never obscure subtitles before playback, followed by Florin's centered quote and `<Footer />`.
 
 ---
 

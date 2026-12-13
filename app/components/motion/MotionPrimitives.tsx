@@ -1,9 +1,15 @@
 "use client";
 
 import { ReactNode } from "react";
-import { MotionConfig, motion, useScroll, useSpring } from "framer-motion";
+import {
+  MotionConfig,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
 
-const MECHANICAL_EASE = [0.22, 1, 0.36, 1] as const;
+export const MECHANICAL_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function MotionProvider({ children }: { children: ReactNode }) {
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
@@ -23,6 +29,80 @@ export function ScrollProgressBar({ dark = false }: { dark?: boolean }) {
       style={{ scaleX }}
       className={`h-[1.5px] w-full origin-left ${dark ? "bg-[#F2F4F7]" : "bg-[#141413]"}`}
     />
+  );
+}
+
+interface SplitHeadlineProps {
+  text: string;
+  as?: "h1" | "h2";
+  className?: string;
+  immediate?: boolean;
+}
+
+export function SplitHeadline({
+  text,
+  as = "h2",
+  className = "",
+  immediate = false,
+}: SplitHeadlineProps) {
+  const prefersReducedMotion = useReducedMotion();
+  const Tag = as;
+
+  if (prefersReducedMotion) {
+    return <Tag className={className}>{text}</Tag>;
+  }
+
+  const MotionTag = as === "h1" ? motion.h1 : motion.h2;
+  const words = text.split(" ");
+
+  return (
+    <MotionTag
+      className={className}
+      aria-label={text}
+      initial="hidden"
+      {...(immediate
+        ? { animate: "visible" }
+        : {
+            whileInView: "visible",
+            viewport: { once: true, amount: "some" },
+          })}
+      variants={{
+        hidden: {},
+        visible: {
+          transition: {
+            staggerChildren: 0.028,
+          },
+        },
+      }}
+    >
+      {words.map((word, index) => (
+        <span
+          key={`${word}-${index}`}
+          className="inline-block overflow-hidden align-bottom pb-[0.14em] -mb-[0.14em]"
+        >
+          <motion.span
+            aria-hidden="true"
+            className="inline-block"
+            variants={{
+              hidden: { y: "105%", opacity: 0 },
+              visible: {
+                y: "0%",
+                opacity: 1,
+                transition: {
+                  duration: 0.5,
+                  ease: MECHANICAL_EASE,
+                },
+              },
+            }}
+          >
+            {word}
+          </motion.span>
+          {index < words.length - 1 ? (
+            <span aria-hidden="true">{"\u00A0"}</span>
+          ) : null}
+        </span>
+      ))}
+    </MotionTag>
   );
 }
 

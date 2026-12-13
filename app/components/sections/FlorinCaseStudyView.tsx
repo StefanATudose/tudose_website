@@ -3,10 +3,18 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { Play } from "lucide-react";
 import { Navbar, Footer } from "@/app/components/sections";
 import { ArrowLeft, ChevronLeft, ChevronRight } from "@/app/components/ui/Icons";
 import { CircularProgress } from "@/app/components/ui/CircularProgress";
+import {
+  MECHANICAL_EASE,
+  Reveal,
+  SplitHeadline,
+  StaggerContainer,
+  StaggerItem,
+} from "@/app/components/motion/MotionPrimitives";
 
 type MediaCategory = "app" | "dashboard";
 type Lang = "en" | "ro";
@@ -451,25 +459,39 @@ export default function FlorinCaseStudyView({ lang = "en" }: { lang?: Lang }) {
             </div>
 
             <div className="max-w-3xl mx-auto text-center space-y-6">
-              <div className="inline-flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-md bg-[#141413] border border-[#141413] p-3 mx-auto">
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, ease: MECHANICAL_EASE }}
+                className="inline-flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-md bg-[#141413] border border-[#141413] p-3 mx-auto"
+              >
                 <div className="relative w-full h-full">
                   <Image
                     src="/images/gym_logo.png"
                     alt="Florin Gold Gym Logo"
                     fill
+                    sizes="96px"
                     className="object-contain"
                     priority
                   />
                 </div>
-              </div>
+              </motion.div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] leading-[1.08] text-[#141413]">
-                {copy.heroTitle}
-              </h1>
+              <SplitHeadline
+                as="h1"
+                immediate
+                text={copy.heroTitle}
+                className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] leading-[1.08] text-[#141413]"
+              />
 
-              <p className="text-lg sm:text-xl text-[#2E2D2A] leading-relaxed max-w-2xl mx-auto">
+              <motion.p
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.14, ease: MECHANICAL_EASE }}
+                className="text-lg sm:text-xl text-[#2E2D2A] leading-relaxed max-w-2xl mx-auto"
+              >
                 {copy.heroSubtitle}
-              </p>
+              </motion.p>
             </div>
           </div>
         </section>
@@ -478,45 +500,51 @@ export default function FlorinCaseStudyView({ lang = "en" }: { lang?: Lang }) {
         <section className="bg-[#F4F2ED] border-t border-[#E6E3DC] py-16 sm:py-24 lg:py-28">
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-14 sm:space-y-20">
             <div className="max-w-3xl mx-auto text-center space-y-5">
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.025em] leading-[1.12] text-[#141413]">
-                {copy.storyTitle}
-              </h2>
-              <div className="space-y-4 text-base sm:text-lg text-[#2E2D2A] leading-relaxed">
+              <SplitHeadline
+                text={copy.storyTitle}
+                className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.025em] leading-[1.12] text-[#141413]"
+              />
+              <Reveal delay={0.06} className="space-y-4 text-base sm:text-lg text-[#2E2D2A] leading-relaxed">
                 <p>{copy.storyParagraph1(yearsOperating)}</p>
                 <p>{copy.storyParagraph2}</p>
-              </div>
+              </Reveal>
             </div>
 
             <div className="border-t border-[#E6E3DC] pt-14 sm:pt-16 space-y-10 sm:space-y-12">
               <div className="max-w-2xl mx-auto text-center space-y-3">
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.025em] leading-[1.12] text-[#141413]">
-                  {copy.problemTitle}
-                </h2>
-                <p className="text-base sm:text-lg text-[#2E2D2A] leading-relaxed">
-                  {copy.problemSubtitle}
-                </p>
+                <SplitHeadline
+                  text={copy.problemTitle}
+                  className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.025em] leading-[1.12] text-[#141413]"
+                />
+                <Reveal delay={0.05}>
+                  <p className="text-base sm:text-lg text-[#2E2D2A] leading-relaxed">
+                    {copy.problemSubtitle}
+                  </p>
+                </Reveal>
               </div>
 
-              <figure className="w-full max-w-3xl mx-auto space-y-3">
-                <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full rounded-md overflow-hidden bg-[#141413]">
-                  <Image
-                    src="/images/abonament_cartonas.jpeg"
-                    alt={copy.cardboardAlt}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 80vw"
-                  />
-                </div>
-                <figcaption className="text-center">
-                  <p className="text-sm sm:text-base text-[#52504C]">
-                    {copy.cardboardCaption}
-                  </p>
-                </figcaption>
-              </figure>
+              <Reveal>
+                <figure className="w-full max-w-3xl mx-auto space-y-3">
+                  <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full rounded-md overflow-hidden bg-[#141413]">
+                    <Image
+                      src="/images/abonament_cartonas.jpeg"
+                      alt={copy.cardboardAlt}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, 80vw"
+                    />
+                  </div>
+                  <figcaption className="text-center">
+                    <p className="text-sm sm:text-base text-[#52504C]">
+                      {copy.cardboardCaption}
+                    </p>
+                  </figcaption>
+                </figure>
+              </Reveal>
 
-              <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 divide-[#E6E3DC] lg:gap-10">
+              <StaggerContainer className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 divide-[#E6E3DC] lg:gap-10">
                 {copy.painPoints.map((point) => (
-                  <div
+                  <StaggerItem
                     key={point.title}
                     className="py-5 first:pt-0 last:pb-0 lg:py-0 space-y-2"
                   >
@@ -526,9 +554,9 @@ export default function FlorinCaseStudyView({ lang = "en" }: { lang?: Lang }) {
                     <p className="text-sm sm:text-base text-[#2E2D2A] leading-relaxed">
                       {point.desc}
                     </p>
-                  </div>
+                  </StaggerItem>
                 ))}
-              </div>
+              </StaggerContainer>
             </div>
           </div>
         </section>
@@ -537,41 +565,62 @@ export default function FlorinCaseStudyView({ lang = "en" }: { lang?: Lang }) {
         <section className="bg-[#FAF9F6] border-t border-[#E6E3DC] py-16 sm:py-24 lg:py-28">
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
             <div className="max-w-3xl mx-auto text-center space-y-4">
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.025em] leading-[1.12] text-[#141413]">
-                {copy.solutionTitle}
-              </h2>
-              <p className="text-base sm:text-lg text-[#2E2D2A] leading-relaxed">
-                {copy.solutionSubtitle}
-              </p>
+              <SplitHeadline
+                text={copy.solutionTitle}
+                className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.025em] leading-[1.12] text-[#141413]"
+              />
+              <Reveal delay={0.05}>
+                <p className="text-base sm:text-lg text-[#2E2D2A] leading-relaxed">
+                  {copy.solutionSubtitle}
+                </p>
+              </Reveal>
             </div>
 
-            <div className="max-w-4xl mx-auto space-y-7 sm:space-y-8">
+            <Reveal delay={0.08} className="max-w-4xl mx-auto space-y-7 sm:space-y-8">
               {/* Category Switcher — 1 row on 390px mobile */}
               <div className="flex justify-center">
                 <div className="inline-flex flex-nowrap items-center bg-[#F4F2ED] p-1 rounded-md border border-[#E6E3DC] gap-1 max-w-full">
                   <button
                     type="button"
                     onClick={() => handleTabChange("app")}
-                    className={`px-3 sm:px-5 py-2 sm:py-2.5 rounded-md text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer text-center ${
+                    className={`relative px-3 sm:px-5 py-2 sm:py-2.5 rounded-md text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer text-center ${
                       activeTab === "app"
-                        ? "bg-[#141413] text-[#FAF9F6]"
+                        ? "text-[#FAF9F6]"
                         : "text-[#52504C] hover:text-[#141413]"
                     }`}
                   >
-                    {copy.appTabShortLabel}
-                    <span className="hidden sm:inline"> {copy.appTabCountLabel}</span>
+                    {activeTab === "app" && (
+                      <motion.span
+                        layoutId="case-study-tab-bg"
+                        transition={{ duration: 0.26, ease: MECHANICAL_EASE }}
+                        className="absolute inset-0 rounded-md bg-[#141413]"
+                      />
+                    )}
+                    <span className="relative z-10">
+                      {copy.appTabShortLabel}
+                      <span className="hidden sm:inline"> {copy.appTabCountLabel}</span>
+                    </span>
                   </button>
                   <button
                     type="button"
                     onClick={() => handleTabChange("dashboard")}
-                    className={`px-3 sm:px-5 py-2 sm:py-2.5 rounded-md text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer text-center ${
+                    className={`relative px-3 sm:px-5 py-2 sm:py-2.5 rounded-md text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer text-center ${
                       activeTab === "dashboard"
-                        ? "bg-[#141413] text-[#FAF9F6]"
+                        ? "text-[#FAF9F6]"
                         : "text-[#52504C] hover:text-[#141413]"
                     }`}
                   >
-                    {copy.dashboardTabShortLabel}
-                    <span className="hidden sm:inline"> {copy.dashboardTabCountLabel}</span>
+                    {activeTab === "dashboard" && (
+                      <motion.span
+                        layoutId="case-study-tab-bg"
+                        transition={{ duration: 0.26, ease: MECHANICAL_EASE }}
+                        className="absolute inset-0 rounded-md bg-[#141413]"
+                      />
+                    )}
+                    <span className="relative z-10">
+                      {copy.dashboardTabShortLabel}
+                      <span className="hidden sm:inline"> {copy.dashboardTabCountLabel}</span>
+                    </span>
                   </button>
                 </div>
               </div>
@@ -626,7 +675,7 @@ export default function FlorinCaseStudyView({ lang = "en" }: { lang?: Lang }) {
                   </button>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
 
@@ -634,16 +683,19 @@ export default function FlorinCaseStudyView({ lang = "en" }: { lang?: Lang }) {
         <section className="bg-[#F4F2ED] border-t border-[#E6E3DC] py-16 sm:py-24 lg:py-28">
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
             <div className="max-w-2xl mx-auto text-center space-y-3">
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.025em] leading-[1.12] text-[#141413]">
-                {copy.testimonialTitle}
-              </h2>
-              <p className="text-base sm:text-lg text-[#2E2D2A] leading-relaxed">
-                {copy.testimonialSubtitle}
-              </p>
+              <SplitHeadline
+                text={copy.testimonialTitle}
+                className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.025em] leading-[1.12] text-[#141413]"
+              />
+              <Reveal delay={0.05}>
+                <p className="text-base sm:text-lg text-[#2E2D2A] leading-relaxed">
+                  {copy.testimonialSubtitle}
+                </p>
+              </Reveal>
             </div>
 
-            <div className="max-w-4xl mx-auto space-y-8">
-              <div className="relative w-full aspect-video bg-[#141413] rounded-md overflow-hidden border border-[#E6E3DC]">
+            <Reveal delay={0.08} className="max-w-4xl mx-auto space-y-8">
+              <div className="relative w-full aspect-video bg-[#141413] rounded-md overflow-hidden border border-[#E6E3DC] group">
                 <video
                   ref={videoRef}
                   controls={isVideoPlaying}
@@ -660,9 +712,9 @@ export default function FlorinCaseStudyView({ lang = "en" }: { lang?: Lang }) {
                     type="button"
                     onClick={handlePlayVideo}
                     aria-label={copy.playVideoLabel}
-                    className="absolute inset-0 bg-black/10 hover:bg-black/20 transition-colors cursor-pointer"
+                    className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors cursor-pointer"
                   >
-                    <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[#FAF9F6] hover:bg-white text-[#141413] border border-[#E6E3DC] font-medium text-sm transition-colors">
+                    <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[#FAF9F6] group-hover:bg-white text-[#141413] border border-[#E6E3DC] font-medium text-sm transition-all duration-200 group-hover:scale-[1.03]">
                       <Play className="w-4 h-4 fill-current" />
                       <span>{copy.playVideoLabel}</span>
                     </span>
@@ -681,7 +733,7 @@ export default function FlorinCaseStudyView({ lang = "en" }: { lang?: Lang }) {
                   <p className="text-sm text-[#52504C]">{copy.authorRole}</p>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
       </main>

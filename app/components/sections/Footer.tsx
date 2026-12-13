@@ -3,7 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, Copy } from "lucide-react";
 import { Lang, SITE_CONTENT } from "@/app/data/content";
-import { Reveal } from "@/app/components/motion/MotionPrimitives";
+import {
+  Reveal,
+  SplitHeadline,
+} from "@/app/components/motion/MotionPrimitives";
 
 export default function Footer({ lang = "en" }: { lang?: Lang }) {
   const footer = SITE_CONTENT[lang].footer;
@@ -60,9 +63,10 @@ export default function Footer({ lang = "en" }: { lang?: Lang }) {
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <Reveal>
           <div className="max-w-xl mx-auto text-center flex flex-col items-center">
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.03em] leading-[1.1] text-[#141413] max-w-lg text-balance">
-              {footer.title}
-            </h2>
+            <SplitHeadline
+              text={footer.title}
+              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.03em] leading-[1.1] text-[#141413] max-w-lg text-balance"
+            />
 
             <p className="mt-4 sm:mt-5 text-base sm:text-lg leading-relaxed text-[#2E2D2A] max-w-[44ch] text-balance">
               {footer.subcopy}
@@ -72,10 +76,13 @@ export default function Footer({ lang = "en" }: { lang?: Lang }) {
               href={bookingUrl}
               target={isExternalBooking ? "_blank" : undefined}
               rel={isExternalBooking ? "noopener noreferrer" : undefined}
-              className="mt-8 w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-[52px] px-7 rounded-md bg-[#141413] hover:bg-[#2B2A28] text-[#FAF9F6] font-medium text-base transition-colors"
+              className="group mt-8 w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-[52px] px-7 rounded-md bg-[#141413] hover:bg-[#2B2A28] text-[#FAF9F6] font-medium text-base transition-colors"
             >
               <span>{footer.primaryCta}</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowRight
+                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </a>
           </div>
         </Reveal>

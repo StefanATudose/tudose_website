@@ -31,14 +31,18 @@ graph TD
 - `app/page.tsx` & `app/ro/page.tsx`: English and Romanian landing page entry points composing the 7 homepage sections.
 - `app/florin-gold-gym/page.tsx` & `app/ro/florin-gold-gym/page.tsx`: Thin bilingual route wrappers rendering `FlorinCaseStudyView`.
 - `app/data/content.ts`: Single source of truth for all EN and RO homepage copy, links, and media paths.
-- `app/components/navigation/Navbar.tsx`: Fixed 72px navigation bar with `ScrollProgressBar`, localized anchors, mobile drawer, and `EN / RO` switcher.
-- `app/components/motion/MotionPrimitives.tsx`: `MotionProvider`, `ScrollProgressBar`, `Reveal`, `StaggerContainer`, `StaggerItem`.
+- `app/components/navigation/Navbar.tsx`: Fixed 72px light `#FAF9F6` navigation bar across all routes (including `/florin-gold-gym`) with `ScrollProgressBar`, `IntersectionObserver` active-section `layoutId` underline, animated mobile drawer, and `EN / RO` switcher.
+- `app/components/motion/MotionPrimitives.tsx`: `MotionProvider` (`reducedMotion="user"`), `MECHANICAL_EASE`, `ScrollProgressBar`, `SplitHeadline` (masked word reveal with diacritic clearance), `Reveal`, `StaggerContainer`, `StaggerItem`.
 - `app/components/sections/`:
   - `HeroSection.tsx`: Two-column split hero with centered editorial copy and circular portrait.
   - `RfqDemoSection.tsx`: Centered 90-second RFQ demo preview opening a full lightbox modal.
   - `TestimonialSection.tsx`: Homepage Florin interview preview (localized EN/RO posters, modal playback) with centered quote and case study CTA.
-  - `ServicesSection.tsx`: Three centered service cards with reserved `aspect-[16/10]` SVG animation slots and horizontal tablet layout.
-  - `WorkShowcaseSection.tsx`: Typographic tabbed showcase (`Florin Gold Gym`, `TechVector`, `Kaizen`), unified `#141413` zero-layout-shift stage, centered navigators, and full-window image lightbox modal.
-  - `ProcessSection.tsx`: Three centered steps with large numbers directly on `#F4F2ED`.
-  - `Footer.tsx`: Minimalist single-CTA contact block with bottom copyright, inline copy-email button, and LinkedIn link.
-  - `FlorinCaseStudyView.tsx`: Shared bilingual case study view preserving the cardboard-pass problem, zero-layout-shift interactive carousel, and centered testimonial video.
+  - `ServicesSection.tsx` & `services/`: Three enlarged `4:3` service cards (`max-w-7xl`) with card-level hover activation and interactive inline SVGs:
+    - `services/SvgPrimitives.tsx`: `VizStage` edge-fade wrapper, `ReticleLock` 4-corner bracket primitive, and `useActiveAnimation` visibility/reduced-motion hook.
+    - `services/RfqPipelineViz.tsx`: Horizontal cursor-panned 6-node RFQ-to-ERP pipeline with branching signal pulses and node inspection.
+    - `services/ProductionSystemViz.tsx`: 3D pointer-tilted desktop + mobile QR system diagram with paired focus dimming.
+    - `services/PrivateRagViz.tsx`: 2.5D depth-sorted orbital document retrieval diagram with expanding query waves and citation lock vectors.
+  - `WorkShowcaseSection.tsx`: Typographic tabbed showcase (`Florin Gold Gym`, `TechVector`, `Kaizen`) with `layoutId` underlines, unified `#141413` zero-layout-shift stage, centered navigators, and animated full-window image lightbox modal.
+  - `ProcessSection.tsx`: Three staggered centered steps with large hover-accented numbers directly on `#F4F2ED`.
+  - `Footer.tsx`: Minimalist single-CTA contact block with `SplitHeadline`, bottom copyright, inline copy-email button, and LinkedIn link.
+  - `FlorinCaseStudyView.tsx`: Shared bilingual case study view with `SplitHeadline`, `Reveal` / `StaggerContainer` entrances, `layoutId` carousel tab switcher, zero-layout-shift stage, and centered testimonial video.

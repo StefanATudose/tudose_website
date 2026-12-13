@@ -1,9 +1,14 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Play, ExternalLink, X } from "lucide-react";
 import { Lang, SITE_CONTENT } from "@/app/data/content";
-import { Reveal } from "@/app/components/motion/MotionPrimitives";
+import {
+  MECHANICAL_EASE,
+  Reveal,
+  SplitHeadline,
+} from "@/app/components/motion/MotionPrimitives";
 
 function getEmbedUrl(url: string): string | null {
   try {
@@ -78,9 +83,10 @@ export default function RfqDemoSection({ lang = "en" }: { lang?: Lang }) {
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <Reveal className="max-w-3xl mx-auto flex flex-col items-center text-center space-y-8 sm:space-y-10">
           <div className="space-y-3 sm:space-y-4 flex flex-col items-center">
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.03em] leading-[1.1] text-[#141413] text-balance">
-              {demo.title}
-            </h2>
+            <SplitHeadline
+              text={demo.title}
+              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.03em] leading-[1.1] text-[#141413] text-balance"
+            />
             <p className="text-base sm:text-lg lg:text-xl leading-relaxed text-[#2E2D2A] max-w-[46ch] text-balance">
               {demo.intro}
             </p>
@@ -110,7 +116,7 @@ export default function RfqDemoSection({ lang = "en" }: { lang?: Lang }) {
             </video>
 
             <div className="absolute inset-0 bg-black/25 group-hover:bg-black/35 transition-colors duration-200 flex items-center justify-center p-6">
-              <span className="inline-flex items-center gap-2.5 px-5 py-3 rounded-md bg-[#FAF9F6] group-hover:bg-white text-[#141413] font-medium text-sm sm:text-base transition-colors">
+              <span className="inline-flex items-center gap-2.5 px-5 py-3 rounded-md bg-[#FAF9F6] group-hover:bg-white text-[#141413] font-medium text-sm sm:text-base transition-all duration-200 group-hover:scale-[1.03]">
                 <Play className="w-4 h-4 fill-current" />
                 <span>{demo.playLabel}</span>
               </span>
@@ -131,64 +137,74 @@ export default function RfqDemoSection({ lang = "en" }: { lang?: Lang }) {
         </Reveal>
       </div>
 
-      {isModalOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={demo.title}
-          onClick={closeModal}
-          className="fixed inset-0 z-50 bg-[#141413]/85 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-6 lg:p-10"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-5xl space-y-3"
+      <AnimatePresence>
+        {isModalOpen && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={demo.title}
+            onClick={closeModal}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, ease: MECHANICAL_EASE }}
+            className="fixed inset-0 z-50 bg-[#141413]/85 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-6 lg:p-10"
           >
-            <div className="flex justify-end">
-              <button
-                type="button"
-                onClick={closeModal}
-                aria-label={demo.closeLabel}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-[#FAF9F6] hover:bg-white text-[#141413] text-sm font-medium transition-colors cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-                <span>{demo.closeLabel}</span>
-              </button>
-            </div>
-
-            <div className="aspect-video w-full rounded-md overflow-hidden border border-white/15 bg-[#141413] relative">
-              {embedUrl ? (
-                <iframe
-                  src={embedUrl}
-                  title={demo.title}
-                  allow="autoplay; fullscreen; picture-in-picture"
-                  allowFullScreen
-                  className="w-full h-full border-0"
-                />
-              ) : (
-                <video
-                  ref={modalVideoRef}
-                  controls={!videoError}
-                  autoPlay
-                  poster={demo.posterSrc}
-                  playsInline
-                  onError={() => setVideoError(true)}
-                  className="w-full h-full object-cover"
+            <motion.div
+              onClick={(e) => e.stopPropagation()}
+              initial={{ opacity: 0, scale: 0.97, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.98, y: 6 }}
+              transition={{ duration: 0.24, ease: MECHANICAL_EASE }}
+              className="w-full max-w-5xl space-y-3"
+            >
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={closeModal}
+                  aria-label={demo.closeLabel}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-[#FAF9F6] hover:bg-white text-[#141413] text-sm font-medium transition-colors cursor-pointer"
                 >
-                  <source src={videoSource} type="video/mp4" />
-                </video>
-              )}
+                  <X className="w-4 h-4" />
+                  <span>{demo.closeLabel}</span>
+                </button>
+              </div>
 
-              {videoError && (
-                <div className="absolute inset-0 bg-[#141413]/90 flex items-center justify-center p-6 text-center">
-                  <div className="max-w-md bg-[#FAF9F6] border border-[#E6E3DC] rounded-md px-5 py-4">
-                    <p className="text-sm text-[#2E2D2A]">{demo.videoPendingNote}</p>
+              <div className="aspect-video w-full rounded-md overflow-hidden border border-white/15 bg-[#141413] relative">
+                {embedUrl ? (
+                  <iframe
+                    src={embedUrl}
+                    title={demo.title}
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                    className="w-full h-full border-0"
+                  />
+                ) : (
+                  <video
+                    ref={modalVideoRef}
+                    controls={!videoError}
+                    autoPlay
+                    poster={demo.posterSrc}
+                    playsInline
+                    onError={() => setVideoError(true)}
+                    className="w-full h-full object-cover"
+                  >
+                    <source src={videoSource} type="video/mp4" />
+                  </video>
+                )}
+
+                {videoError && (
+                  <div className="absolute inset-0 bg-[#141413]/90 flex items-center justify-center p-6 text-center">
+                    <div className="max-w-md bg-[#FAF9F6] border border-[#E6E3DC] rounded-md px-5 py-4">
+                      <p className="text-sm text-[#2E2D2A]">{demo.videoPendingNote}</p>
+                    </div>
                   </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
