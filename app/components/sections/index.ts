@@ -1,8 +1,8 @@
-export { HeroSection } from "./HeroSection";
-export { TechVectorSection } from "./TechVectorSection";
-export { GymSection } from "./GymSection";
-export { KaizenSection } from "./KaizenSection";
-export { PhoneMockup } from "./PhoneMockup";
-export { Footer } from "./Footer";
-export { ServicesSection } from "./ServicesSection";
-export { Navbar } from "../navigation/Navbar";
+export { default as Navbar } from "../navigation/Navbar";
+export { default as HeroSection } from "./HeroSection";
+export { default as RfqDemoSection } from "./RfqDemoSection";
+export { default as TestimonialSection } from "./TestimonialSection";
+export { default as ServicesSection } from "./ServicesSection";
+export { default as WorkShowcaseSection } from "./WorkShowcaseSection";
+export { default as ProcessSection } from "./ProcessSection";
+export { default as Footer } from "./Footer";

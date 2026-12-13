@@ -1,62 +1,38 @@
 # Section Styling & Copy Guide
 
-This document defines the visual and copy standards established during the revamp of the **TechVector** section. Use these guidelines to maintain design consistency and readability across all landing page sections.
+Design and copywriting standards enforced across all landing page sections and case study pages.
 
----
+## 1. Visual Tokens & Surface Alternation
 
-## 1. Core Principles
+- Primary canvas: `#FAF9F6`
+- Alternate surface band: `#F4F2ED`
+- Hairline borders: `#E6E3DC` (`1px solid`, used for `border-t` section separation and flat card borders)
+- Primary ink: `#141413` (headlines, solid primary buttons, active tabs, media stage backdrop)
+- Body copy ink: `#2E2D2A`
+- Secondary metadata ink: `#52504C`
 
-### Readability & High Contrast
-*   **Contrast**: Avoid low-contrast text (e.g., light gray on white or dark gray on dark backgrounds). Text must be easily legible. Use `text-gray-900` or `text-black` on light backgrounds and `text-white` or `text-white/90` on dark backgrounds.
-*   **Sizing**: Avoid small text that requires squinting. Body paragraphs should use at least `text-lg` scaling up to `text-xl` on medium/large viewports.
-*   **Spacing**: Ensure ample vertical breathing room between paragraphs using layout utilities like `space-y-6` or `space-y-8`.
+Alternate `#FAF9F6` and `#F4F2ED` across adjacent sections so transitions feel calm and cohesive.
 
-### Copy Architecture
-*   **One Sentence Per Line**: To guarantee scanning readability, write copy with exactly one sentence per paragraph/block. Do not combine multiple sentences into a single `<p>` tag.
-*   **Grounded & Benefit-First**: Tone must be sharp, witty, and grounded. Emphasize operational benefits, time saved, and business outcomes (ROI) over engineering jargon.
-*   **No Hardcoded Years**: Dynamic references to the current year must use JavaScript: `{new Date().getFullYear()}`.
+## 2. Layout & Responsive Standards
 
-### CTAs & Button Layout
-*   Avoid basic inline text links. High-priority external links and primary actions must be styled as prominent, rounded-full pill buttons:
-    ```tsx
-    className="inline-flex items-center gap-3 px-8 py-4 bg-black text-white rounded-full font-semibold hover:bg-gray-800 transition-all shadow-lg hover:shadow-xl text-center"
-    ```
-    *(Adjust colors for dark-themed sections, e.g., using `bg-white text-black hover:bg-gray-100`)*
+- Outer container: `max-w-7xl mx-auto px-5 sm:px-6 lg:px-8` in every section.
+- Inner constraints: `max-w-5xl`, `max-w-4xl`, or `max-w-3xl` to maintain generous whitespace on desktop.
+- Section spacing: `py-20 sm:py-24 lg:py-28` with `scroll-mt-24` on anchored sections.
+- Tablet (768px) and mobile (390px): avoid cramped 3-column grids at `md:` (use `lg:grid-cols-3` for 3-column desktop layouts, single-column or horizontal cards on tablet, and place visuals above text when stacking split showcases).
+- Interactive media stages must preserve fixed dimensions (`aspect-[16/10]` or fixed responsive height) across tab/view switches so layout shift remains `0px`.
 
-### Interactive Media & Widgets
-*   Ditch static CSS-based layout mockups where possible in favor of interactive widgets (such as the React-state driven `ImageCarousel` implemented in the `TechVectorSection`).
-*   Include descriptive text directly mapped to each slide/view state underneath the media container.
+## 3. Controls & UI Constraints
 
----
+- Corner radius: `rounded-md` (4px to 6px) for all buttons, tabs, cards, and media frames. Avoid `rounded-full` on buttons, tabs, badges, or indicators.
+- Button hierarchy (two styles max):
+  - Primary solid: `bg-[#141413] hover:bg-[#2B2A28] text-[#FAF9F6] rounded-md`
+  - Secondary outline: `border border-[#141413] text-[#141413] hover:bg-[#141413] hover:text-[#FAF9F6] rounded-md`
+- Navigation tabs: clean typographic tabs with `border-b-2 border-[#141413]` active underline rather than heavy nested gray boxes.
+- No decorative gradients, radial blur orbs, glowing box shadows, eyebrow kickers above section headlines, or bouncy spring animations.
 
-## 2. Instructions for Future Agent Conversations
+## 4. Copywriting Standards
 
-When tasked with refactoring other landing page sections (specifically `GymSection` and `KaizenSection`), follow these execution instructions:
-
-### Step 1: Re-evaluate and Restructure the Copy
-1.  Read the target section's copy.
-2.  Rewrite the text to follow the **one-sentence-per-line** paradigm (each sentence enclosed in its own `<p>` tag).
-3.  Adjust the tone to match the grounded, benefit-driven style of the new TechVector copy.
-4.  Remove any engineering jargon and rephrase it into direct business value (e.g., "automated recurring billing webhooks" -> "invoices processed automatically").
-
-### Step 2: Elevate Typography & Contrast
-1.  Verify the background color:
-    *   `TechVectorSection` (Light: `bg-white`)
-    *   `GymSection` (Dark: `bg-[#121318]`)
-    *   `KaizenSection` (Dark/Gradient: `bg-linear-to-r from-[#0a1628]...`)
-2.  Set the copy container class to use high-contrast text:
-    *   On light sections: `text-gray-900 font-medium text-lg md:text-xl`
-    *   On dark sections: `text-white/90 font-medium text-lg md:text-xl` (or `text-white`)
-3.  Apply `space-y-6` to the copy container for clean vertical distribution.
-
-### Step 3: Standardize the Call to Action (CTA)
-1.  Find the main redirect link at the bottom of the copy side.
-2.  Convert it into a rounded-full pill button.
-3.  Use contrasting styling:
-    *   For dark sections: `bg-white text-black hover:bg-gray-100` or a high-contrast theme accent (like `bg-[#db5f32] text-white hover:bg-[#c25026]`).
-    *   Add an icon (e.g. `<i className="fas fa-arrow-right text-sm"></i>`) with appropriate spacing.
-
-### Step 4: Validate Interactive Elements
-1.  Ensure all media query wrappers and mockups are clean and performant.
-2.  If the section contains a phone mockup or dashboard view, ensure it supports actual states or has high-contrast presentation values.
-3.  Run `npm run lint` and `npx tsc --noEmit` after editing to ensure zero build or type-checking issues.
+- Keep text blocks short (2 to 3 lines max), direct, and scannable.
+- Avoid em-dashes, en-dashes, rhetorical contrast formulas, mid-sentence bolding, stacked single-sentence paragraphs, and generic marketing buzzwords.
+- Use `{new Date().getFullYear()}` for dynamic year references.
+- Reflect real engagement terms: free consultation, transparent upfront fixed project pricing, separate upfront pricing for scope additions, periodic updates, and production deployment/handoff without transferring reusable IP.

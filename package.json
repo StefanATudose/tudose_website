@@ -12,6 +12,8 @@
     "test:e2e": "playwright test --project=chromium"
   },
   "dependencies": {
+    "framer-motion": "^15.0.2",
+    "lucide-react": "^1.91.0",
     "next": "16.1.6",
     "react": "19.2.3",
     "react-dom": "19.2.3"

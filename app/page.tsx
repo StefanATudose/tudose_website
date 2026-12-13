@@ -1,23 +1,27 @@
-import { HeroSection, ServicesSection, TechVectorSection, GymSection, KaizenSection, Footer, Navbar } from "@/app/components/sections";
+import {
+  Navbar,
+  HeroSection,
+  RfqDemoSection,
+  TestimonialSection,
+  ServicesSection,
+  WorkShowcaseSection,
+  ProcessSection,
+  Footer,
+} from "@/app/components/sections";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#0a1628]">
+    <div className="min-h-screen bg-[#FAF9F6] text-[#141413]">
       <Navbar />
-      <HeroSection />
-
-      <ServicesSection />
-
-      {/* 1. What I can build: Custom AI & RAG */}
-      <TechVectorSection />
-
-      {/* 2. Experience in delivery: High-stakes operational software */}
-      <GymSection />
-
-      {/* 3. Entrepreneurial background: Talking Strategy & ROI */}
-      <KaizenSection />
-
-      <Footer />
+      <main>
+        <HeroSection lang="en" />
+        <RfqDemoSection lang="en" />
+        <TestimonialSection lang="en" />
+        <ServicesSection lang="en" />
+        <WorkShowcaseSection lang="en" />
+        <ProcessSection lang="en" />
+      </main>
+      <Footer lang="en" />
     </div>
   );
 }

@@ -1,85 +1,74 @@
+"use client";
+
 import Image from "next/image";
-import { ArrowRight, Calendar } from "@/app/components/ui/Icons";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { Lang, SITE_CONTENT } from "@/app/data/content";
 
-interface HeroSectionProps {
-  lang?: "en" | "ro";
-}
-
-export function HeroSection({ lang = "en" }: HeroSectionProps) {
-  const isRo = lang === "ro";
+export default function HeroSection({ lang = "en" }: { lang?: Lang }) {
+  const hero = SITE_CONTENT[lang].hero;
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-linear-to-br from-[#0a1628] via-[#1e3a5f] to-[#6b21a8] opacity-95"></div>
+    <section
+      id="hero"
+      className="min-h-[100dvh] bg-[#FAF9F6] pt-[72px] flex flex-col"
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 flex-1 w-full flex flex-col justify-center py-6 sm:py-10 lg:py-16">
+        <div className="flex flex-col flex-1 justify-evenly gap-6 lg:flex-none lg:grid lg:grid-cols-12 lg:gap-16 lg:items-center">
+          {/* Left column: centered, uncluttered editorial typography */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7 flex flex-col items-center text-center gap-6 sm:gap-7"
+          >
+            <div className="space-y-4 sm:space-y-5 flex flex-col items-center">
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-[3.85rem] font-semibold tracking-[-0.03em] leading-[1.06] text-[#141413] max-w-[18ch] text-balance">
+                {hero.headline}
+              </h1>
 
-      {/* Animated background elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl animate-float"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-float" style={{ animationDelay: "1s" }}></div>
-        <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-purple-400/5 rounded-full blur-2xl animate-float" style={{ animationDelay: "2s" }}></div>
-      </div>
-
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[380px] sm:w-[480px] md:w-[600px] lg:w-full lg:max-w-[750px] xl:max-w-[900px] h-[55vh] sm:h-[65vh] lg:h-[90vh] xl:h-[95vh] z-0 opacity-30 lg:opacity-100 pointer-events-none flex items-end justify-center">
-        <div className="relative w-full h-full flex items-end justify-center">
-          {/* Ambient Glow behind the avatar */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-purple-500/20 rounded-full blur-3xl z-0 pointer-events-none"></div>
-
-          <Image
-            src="/tudose2.png"
-            alt="Stefan Tudose"
-            fill
-            className="object-contain object-bottom"
-            sizes="(max-width: 640px) 380px, (max-width: 768px) 480px, (max-width: 1024px) 600px, (max-width: 1280px) 750px, 900px"
-            priority
-          />
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 lg:px-12 py-16 lg:py-24 min-h-screen flex flex-col justify-center">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-stretch w-full">
-          {/* Left Column (Subtitle & CTAs) - bottom-left aligned */}
-          <div className="lg:col-span-3 flex flex-col justify-end items-center lg:items-start text-center lg:text-left order-3 lg:order-1 mt-8 lg:mt-0 min-h-0 lg:self-end lg:pb-0 lg:translate-y-12 relative z-10">
-            <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-[2.5rem] xl:text-[2.8rem] font-bold text-white tracking-tight leading-none">
-              {isRo ? "Bună, sunt Ștefan." : "Hi, I'm Ștefan."}
-            </h2>
-            <p className="text-lg sm:text-xl lg:text-xl text-purple-200/70 font-medium mt-4 max-w-sm">
-              {isRo
-                ? "Traduc probleme tehnice complexe în soluții software simple și fiabile pentru afaceri în dezvoltare."
-                : "I translate complex technical problems into simple, reliable software solutions for growing businesses."}
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-row gap-3 mt-8 justify-center lg:justify-start flex-wrap w-full">
-              <a
-                href={isRo ? "#techvector" : "#techvector"}
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#7c3aed] text-white rounded-xl font-semibold hover:bg-[#6d28d9] transition-all shadow-lg shadow-purple-500/20 text-sm md:text-base border border-transparent"
-              >
-                <span>{isRo ? "Explorează Proiectele" : "Explore My Work"}</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <a
-                href="mailto:contact@stefantudose.com"
-                className="inline-flex items-center gap-2 px-6 py-3.5 border border-white/20 text-white/90 rounded-xl font-medium hover:bg-white/5 transition-all text-sm md:text-base"
-              >
-                <span>{isRo ? "Programează o discuție" : "Book a Discovery Call"}</span>
-                <Calendar className="w-4 h-4" />
-              </a>
+              <p className="text-lg sm:text-xl leading-relaxed text-[#2E2D2A] max-w-[44ch] text-balance">
+                {hero.subcopy}
+              </p>
             </div>
-          </div>
 
-          {/* Middle Spacer Column */}
-          <div className="hidden lg:block lg:col-span-6 lg:order-2 pointer-events-none"></div>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 pt-1 w-full sm:w-auto">
+              <Link
+                href={lang === "ro" ? "/ro#rfq-demo" : "#rfq-demo"}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-[54px] px-8 rounded-md bg-[#141413] hover:bg-[#2B2A28] text-[#FAF9F6] font-medium text-base sm:text-[17px] transition-colors"
+              >
+                <span>{hero.primaryCta}</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
 
-          {/* Right Column (Title) - top-right aligned */}
-          <div className="lg:col-span-3 flex flex-col justify-start items-center lg:items-end text-center lg:text-right order-1 lg:order-3 min-h-0 lg:self-start lg:pt-0 lg:-translate-y-30 relative z-10">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[2.7rem] xl:text-[3.5rem] font-bold text-white tracking-tight leading-tight max-w-xl">
-              {isRo
-                ? "Transformă sarcinile manuale în fluxuri de lucru automatizate."
-                : "Turn manual tasks into seamless, automated workflows."}
-            </h1>
-          </div>
+              <Link
+                href={lang === "ro" ? "/ro#contact" : "#contact"}
+                className="inline-flex items-center justify-center gap-1.5 h-[48px] sm:h-[54px] px-3 text-base sm:text-[17px] font-medium text-[#141413] hover:opacity-70 transition-opacity underline underline-offset-4 decoration-[#A8A399] hover:decoration-[#141413]"
+              >
+                <span>{hero.secondaryCta}</span>
+              </Link>
+            </div>
+          </motion.div>
+
+          {/* Right column: circular LinkedIn-style portrait (first on mobile) */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+            className="order-first lg:order-last lg:col-span-5 flex justify-center w-full"
+          >
+            <div className="relative aspect-square w-[220px] sm:w-[290px] lg:w-[380px] xl:w-[420px] rounded-full overflow-hidden border border-[#E6E3DC] bg-[#F4F2ED]">
+              <Image
+                src="/images/stefan-portrait.webp"
+                alt={hero.portraitAlt}
+                fill
+                priority
+                sizes="(max-width: 640px) 220px, (max-width: 1024px) 290px, 420px"
+                className="object-cover object-[60%_50%] select-none"
+              />
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

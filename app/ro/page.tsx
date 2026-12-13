@@ -1,27 +1,33 @@
-import { HeroSection, ServicesSection, TechVectorSection, GymSection, KaizenSection, Footer, Navbar } from "@/app/components/sections";
+import type { Metadata } from "next";
+import {
+  Navbar,
+  HeroSection,
+  RfqDemoSection,
+  TestimonialSection,
+  ServicesSection,
+  WorkShowcaseSection,
+  ProcessSection,
+  Footer,
+} from "@/app/components/sections";
 
-export const metadata = {
-  title: "Stefan Tudose | Inginer Software & Consultant Automatizări AI",
-  description: "Transformă procesele manuale în fluxuri de lucru automatizate. Soluții software fiabile și consultanță AI pentru afaceri în dezvoltare.",
+export const metadata: Metadata = {
+  title: "Ștefan Tudose | Software B2B & Automatizare Oferte RFQ",
+  description:
+    "Elimin ofertarea manuală pentru distribuitori B2B. Sisteme web, mobile și automatizări AI de producție.",
 };
 
 export default function RomanianHome() {
   return (
-    <div className="min-h-screen bg-[#0a1628]">
+    <div className="min-h-screen bg-[#FAF9F6] text-[#141413]">
       <Navbar />
-      <HeroSection lang="ro" />
-
-      <ServicesSection lang="ro" />
-
-      {/* 1. Ce pot construi: AI personalizat & RAG */}
-      <TechVectorSection lang="ro" />
-
-      {/* 2. Experiență în livrare: Software operațional critic */}
-      <GymSection lang="ro" />
-
-      {/* 3. Experiență antreprenorială: Strategie & ROI */}
-      <KaizenSection lang="ro" />
-
+      <main>
+        <HeroSection lang="ro" />
+        <RfqDemoSection lang="ro" />
+        <TestimonialSection lang="ro" />
+        <ServicesSection lang="ro" />
+        <WorkShowcaseSection lang="ro" />
+        <ProcessSection lang="ro" />
+      </main>
       <Footer lang="ro" />
     </div>
   );

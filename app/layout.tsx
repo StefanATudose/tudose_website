@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { MotionProvider } from "@/app/components/motion/MotionPrimitives";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,10 +16,19 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Tudose | AI Solutions & Custom Chatbots",
-  description: "Freelancer specializing in custom AI Chatbots, RAG implementations, and AI Agents for business solutions. Creator of FocusFlow - a screen-time reduction app.",
-  keywords: ["AI Chatbots", "RAG", "AI Agents", "Business Solutions", "Freelancer", "Machine Learning"],
-  authors: [{ name: "Tudose" }],
+  metadataBase: new URL("https://stefantudose.com"),
+  title: "Ștefan Tudose | B2B Software & RFQ Automation",
+  description:
+    "Production software that turns customer emails and PDFs into verified quotes and ERP orders.",
+  keywords: [
+    "B2B Automation",
+    "RFQ to Quote",
+    "ERP Integration",
+    "Software Engineer",
+    "Production Web Apps",
+    "Private RAG",
+  ],
+  authors: [{ name: "Ștefan Tudose" }],
 };
 
 export default function RootLayout({
@@ -27,7 +37,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${geistSans.variable} ${geistMono.variable} ${geistSans.className}`}>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} ${geistSans.className}`}
+    >
       <head>
         <style
           dangerouslySetInnerHTML={{
@@ -35,7 +48,7 @@ export default function RootLayout({
               html {
                 visibility: hidden;
                 opacity: 0;
-                background-color: #0a1628;
+                background-color: #FAF9F6;
               }
               html.ready {
                 visibility: visible;
@@ -71,9 +84,9 @@ export default function RootLayout({
         </noscript>
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${geistSans.className} antialiased bg-[#0a1628] text-white font-sans`}
+        className={`${geistSans.variable} ${geistMono.variable} ${geistSans.className} antialiased bg-[#FAF9F6] text-[#141413] font-sans`}
       >
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

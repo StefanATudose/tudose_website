@@ -1,204 +1,181 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Close } from "@/app/components/ui/Icons";
+import { Menu, X } from "lucide-react";
+import { SITE_CONTENT } from "@/app/data/content";
+import { ScrollProgressBar } from "@/app/components/motion/MotionPrimitives";
 
-export function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isLight, setIsLight] = useState(false);
+export default function Navbar() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname() || "/";
-
   const isRo = pathname.startsWith("/ro");
+  const content = SITE_CONTENT[isRo ? "ro" : "en"].nav;
 
+  const isCaseStudy = pathname.includes("/florin-gold-gym");
+  const enPath = isCaseStudy ? "/florin-gold-gym" : "/";
+  const roPath = isCaseStudy ? "/ro/florin-gold-gym" : "/ro";
   const homeHref = isRo ? "/ro" : "/";
-  const servicesHref = isRo ? "/ro#services" : "/#services";
-  const techvectorHref = isRo ? "/ro#techvector" : "/#techvector";
-  const gymHref = isRo ? "/ro#gym" : "/#gym";
-  const kaizenHref = isRo ? "/ro#kaizen" : "/#kaizen";
-  const contactHref = isRo ? "/ro#contact" : "/#contact";
 
-  // Calculate target language paths
-  const targetEnHref = isRo
-    ? pathname === "/ro" || pathname === "/ro/"
-      ? "/"
-      : pathname.replace(/^\/ro/, "")
-    : pathname;
-
-  const targetRoHref = isRo
-    ? pathname
-    : pathname === "/"
-    ? "/ro"
-    : `/ro${pathname}`;
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const sections = document.querySelectorAll("section");
-      let overlapsLight = false;
-      const navbarHeight = 80;
-
-      for (let i = 0; i < sections.length; i++) {
-        const section = sections[i];
-        if (section.classList.contains("bg-white")) {
-          const rect = section.getBoundingClientRect();
-          // If the section overlaps the navbar area (y=0 to y=80)
-          if (rect.top <= navbarHeight && rect.bottom >= 0) {
-            overlapsLight = true;
-            break;
-          }
-        }
-      }
-      setIsLight(overlapsLight);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    // Run initially
-    handleScroll();
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+  const navBg = isCaseStudy
+    ? "bg-[#0A0D11]/90 border-b border-[#1F2733]"
+    : "bg-[#FAF9F6]/90 border-b border-[#E6E3DC]";
+  const brandCls = isCaseStudy
+    ? "text-[#F2F4F7] hover:text-white"
+    : "text-[#141413] hover:opacity-75";
+  const linkCls = isCaseStudy
+    ? "text-[#9AA5B4] hover:text-[#F2F4F7]"
+    : "text-[#52504C] hover:text-[#141413]";
+  const activeLangCls = isCaseStudy
+    ? "text-[#F2F4F7] font-semibold"
+    : "text-[#141413] font-semibold";
+  const inactiveLangCls = isCaseStudy
+    ? "text-[#6E7B8B] hover:text-[#F2F4F7]"
+    : "text-[#85827B] hover:text-[#141413]";
+  const dividerCls = isCaseStudy ? "text-[#303B4C]" : "text-[#D0CCC3]";
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 py-6 px-6 md:px-8 transition-all duration-300 ${isLight ? 'bg-white/10 backdrop-blur-md border-b border-black/5' : 'bg-transparent backdrop-blur-sm border-b border-white/5'}`}>
-      <div className="container mx-auto flex items-center justify-between">
-        <Link href={homeHref} className={`text-xl font-bold tracking-tight transition-colors duration-300 ${isLight ? 'text-black' : 'text-white'}`}>
-          TUDOSE
-        </Link>
-
-        {/* Desktop Navigation Links */}
-        <div className="hidden md:flex items-center gap-7">
-          <Link href={servicesHref} className={`text-sm font-medium transition-colors duration-300 ${isLight ? 'text-black/70 hover:text-black' : 'text-white/70 hover:text-white'}`}>
-            {isRo ? "Servicii" : "Services"}
-          </Link>
-          <Link href={techvectorHref} className={`text-sm font-medium transition-colors duration-300 ${isLight ? 'text-black/70 hover:text-black' : 'text-white/70 hover:text-white'}`}>
-            {isRo ? "Soluții AI" : "AI Solutions"}
-          </Link>
-          <Link href={gymHref} className={`text-sm font-medium transition-colors duration-300 ${isLight ? 'text-black/70 hover:text-black' : 'text-white/70 hover:text-white'}`}>
-            {isRo ? "Studiu de Caz" : "Case Study"}
-          </Link>
-          <Link href={kaizenHref} className={`text-sm font-medium transition-colors duration-300 ${isLight ? 'text-black/70 hover:text-black' : 'text-white/70 hover:text-white'}`}>
-            {isRo ? "Startup-ul meu" : "My startup"}
-          </Link>
+    <nav className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-md ${navBg}`}>
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-[72px]">
           <Link
-            href={contactHref}
-            className={`px-5 py-2 text-sm font-semibold rounded-full transition-all duration-300 backdrop-blur-md border ${isLight ? 'text-black bg-black/10 hover:bg-black/20 border-black/10' : 'text-white bg-white/10 hover:bg-white/20 border-white/10'}`}
+            href={homeHref}
+            className={`text-base font-semibold tracking-[-0.015em] transition-opacity whitespace-nowrap ${brandCls}`}
           >
-            Contact
+            {content.brand}
           </Link>
 
-          {/* Language Selector */}
-          <div className={`flex items-center rounded-full p-0.5 text-xs font-semibold border backdrop-blur-md transition-all duration-300 ml-2 ${
-            isLight
-              ? 'bg-black/5 border-black/10 text-black'
-              : 'bg-white/10 border-white/15 text-white'
-          }`}>
-            <Link
-              href={targetEnHref}
-              className={`px-2.5 py-1 rounded-full transition-all duration-200 ${
-                !isRo
-                  ? isLight ? 'bg-black text-white shadow-xs' : 'bg-white text-black shadow-xs'
-                  : isLight ? 'text-black/60 hover:text-black' : 'text-white/60 hover:text-white'
-              }`}
-              aria-label="Switch to English"
-            >
-              EN
-            </Link>
-            <Link
-              href={targetRoHref}
-              className={`px-2.5 py-1 rounded-full transition-all duration-200 ${
-                isRo
-                  ? isLight ? 'bg-black text-white shadow-xs' : 'bg-white text-black shadow-xs'
-                  : isLight ? 'text-black/60 hover:text-black' : 'text-white/60 hover:text-white'
-              }`}
-              aria-label="Schimbă în Română"
-            >
-              RO
-            </Link>
-          </div>
-        </div>
+          <div className="hidden md:flex items-center gap-7">
+            {content.links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`text-sm transition-colors whitespace-nowrap ${linkCls}`}
+              >
+                {link.label}
+              </Link>
+            ))}
 
-        {/* Mobile menu and language toggle */}
-        <div className="md:hidden flex items-center gap-3">
-          <div className={`flex items-center rounded-full p-0.5 text-xs font-semibold border backdrop-blur-md transition-all duration-300 ${
-            isLight
-              ? 'bg-black/5 border-black/10 text-black'
-              : 'bg-white/10 border-white/15 text-white'
-          }`}>
             <Link
-              href={targetEnHref}
-              className={`px-2 py-0.5 rounded-full transition-all duration-200 ${
-                !isRo
-                  ? isLight ? 'bg-black text-white shadow-xs' : 'bg-white text-black shadow-xs'
-                  : isLight ? 'text-black/60 hover:text-black' : 'text-white/60 hover:text-white'
+              href={content.contactHref}
+              className={`text-sm font-medium transition-colors whitespace-nowrap ${
+                isCaseStudy
+                  ? "text-[#F2F4F7] hover:text-white"
+                  : "text-[#141413] hover:opacity-70"
               }`}
             >
-              EN
+              {content.contact}
             </Link>
-            <Link
-              href={targetRoHref}
-              className={`px-2 py-0.5 rounded-full transition-all duration-200 ${
-                isRo
-                  ? isLight ? 'bg-black text-white shadow-xs' : 'bg-white text-black shadow-xs'
-                  : isLight ? 'text-black/60 hover:text-black' : 'text-white/60 hover:text-white'
-              }`}
+
+            <span className={`select-none text-xs ${dividerCls}`}>|</span>
+
+            <div
+              className="inline-flex items-center gap-2 text-xs font-mono"
+              role="group"
+              aria-label="Language switcher"
             >
-              RO
-            </Link>
+              <Link
+                href={enPath}
+                aria-label={content.switchToEnLabel}
+                aria-current={!isRo ? "page" : undefined}
+                className={`transition-colors ${!isRo ? activeLangCls : inactiveLangCls}`}
+              >
+                EN
+              </Link>
+              <span className={dividerCls}>/</span>
+              <Link
+                href={roPath}
+                aria-label={content.switchToRoLabel}
+                aria-current={isRo ? "page" : undefined}
+                className={`transition-colors ${isRo ? activeLangCls : inactiveLangCls}`}
+              >
+                RO
+              </Link>
+            </div>
           </div>
 
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className={`focus:outline-none transition-colors duration-300 ${isLight ? 'text-black/70 hover:text-black' : 'text-white/70 hover:text-white'}`}
-            aria-label="Toggle Menu"
-          >
-            {isOpen ? <Close className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          <div className="flex md:hidden items-center gap-4">
+            <div
+              className="inline-flex items-center gap-1.5 text-xs font-mono"
+              role="group"
+              aria-label="Language switcher"
+            >
+              <Link
+                href={enPath}
+                aria-label={content.switchToEnLabel}
+                aria-current={!isRo ? "page" : undefined}
+                className={!isRo ? activeLangCls : inactiveLangCls}
+              >
+                EN
+              </Link>
+              <span className={dividerCls}>/</span>
+              <Link
+                href={roPath}
+                aria-label={content.switchToRoLabel}
+                aria-current={isRo ? "page" : undefined}
+                className={isRo ? activeLangCls : inactiveLangCls}
+              >
+                RO
+              </Link>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={mobileMenuOpen ? content.closeMenuLabel : content.openMenuLabel}
+              aria-expanded={mobileMenuOpen}
+              className={`p-2 rounded-md border transition-colors ${
+                isCaseStudy
+                  ? "border-[#1F2733] text-[#F2F4F7]"
+                  : "border-[#E6E3DC] text-[#141413]"
+              }`}
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Mobile Menu Drawer */}
-      {isOpen && (
-        <div className={`md:hidden absolute top-full left-0 right-0 backdrop-blur-lg border-b py-4 px-6 flex flex-col gap-4 transition-all duration-300 ${isLight ? 'bg-white/95 border-black/5' : 'bg-[#0a1628]/95 border-white/5'}`}>
-          <Link
-            href={servicesHref}
-            onClick={() => setIsOpen(false)}
-            className={`text-sm font-medium transition-colors py-2 border-b duration-300 ${isLight ? 'text-black/70 hover:text-black border-black/5' : 'text-white/70 hover:text-white border-white/5'}`}
-          >
-            {isRo ? "Servicii" : "Services"}
-          </Link>
-          <Link
-            href={techvectorHref}
-            onClick={() => setIsOpen(false)}
-            className={`text-sm font-medium transition-colors py-2 border-b duration-300 ${isLight ? 'text-black/70 hover:text-black border-black/5' : 'text-white/70 hover:text-white border-white/5'}`}
-          >
-            {isRo ? "Soluții AI" : "AI Solutions"}
-          </Link>
-          <Link
-            href={gymHref}
-            onClick={() => setIsOpen(false)}
-            className={`text-sm font-medium transition-colors py-2 border-b duration-300 ${isLight ? 'text-black/70 hover:text-black border-black/5' : 'text-white/70 hover:text-white border-white/5'}`}
-          >
-            {isRo ? "Studiu de Caz" : "Case Study"}
-          </Link>
-          <Link
-            href={kaizenHref}
-            onClick={() => setIsOpen(false)}
-            className={`text-sm font-medium transition-colors py-2 border-b duration-300 ${isLight ? 'text-black/70 hover:text-black border-black/5' : 'text-white/70 hover:text-white border-white/5'}`}
-          >
-            {isRo ? "Startup-ul meu" : "My startup"}
-          </Link>
-          <Link
-            href={contactHref}
-            onClick={() => setIsOpen(false)}
-            className={`text-sm font-medium transition-colors py-2 duration-300 ${isLight ? 'text-black/70 hover:text-black' : 'text-white/70 hover:text-white'}`}
-          >
-            Contact
-          </Link>
+      {mobileMenuOpen && (
+        <div
+          className={`md:hidden border-t ${
+            isCaseStudy
+              ? "bg-[#0A0D11] border-[#1F2733]"
+              : "bg-[#FAF9F6] border-[#E6E3DC]"
+          }`}
+        >
+          <div className="max-w-7xl mx-auto px-5 py-4 flex flex-col gap-1">
+            {content.links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`py-2.5 text-sm border-b last:border-b-0 ${
+                  isCaseStudy
+                    ? "text-[#9AA5B4] hover:text-[#F2F4F7] border-[#1F2733]/60"
+                    : "text-[#52504C] hover:text-[#141413] border-[#E6E3DC]"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+            <Link
+              href={content.contactHref}
+              onClick={() => setMobileMenuOpen(false)}
+              className={`mt-3 w-full text-center px-4 py-3 rounded-md font-medium text-sm transition-colors ${
+                isCaseStudy
+                  ? "bg-[#F2F4F7] text-[#0A0D11]"
+                  : "bg-[#141413] text-[#FAF9F6]"
+              }`}
+            >
+              {content.contact}
+            </Link>
+          </div>
         </div>
       )}
+
+      <ScrollProgressBar dark={isCaseStudy} />
     </nav>
   );
 }
