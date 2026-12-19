@@ -166,7 +166,7 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
       playLabel: "Play 90s demo",
       closeLabel: "Close video",
       videoSrc: "/rfq_demo_en.mp4",
-      posterSrc: "/images/rfq-demo-poster.jpg",
+      posterSrc: "/images/rfq-demo-poster-en.jpg",
       liveDemoLabel: "Open live workbench",
       videoPendingNote:
         "Local walkthrough recording (rfq_demo_en.mp4) is ready to be mounted here.",
@@ -357,7 +357,7 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
       playLabel: "Pornește demo-ul (90s)",
       closeLabel: "Închide video",
       videoSrc: "/rfq_demo_ro.mp4",
-      posterSrc: "/images/rfq-demo-poster.jpg",
+      posterSrc: "/images/rfq-demo-poster-ro.jpg",
       liveDemoLabel: "Deschide demo-ul live",
       videoPendingNote:
         "Înregistrarea video locală (rfq_demo_ro.mp4) poate fi adăugată aici.",

@@ -19,7 +19,7 @@ test.describe("Portfolio Redesign Navigation & Localization", () => {
 
     // RFQ demo video element is mounted with poster
     const rfqVideo = page.locator("#rfq-demo video");
-    await expect(rfqVideo).toHaveAttribute("poster", "/images/rfq-demo-poster.jpg");
+    await expect(rfqVideo).toHaveAttribute("poster", "/images/rfq-demo-poster-en.jpg");
     await expect(page.locator("#rfq-demo video source")).toHaveAttribute("src", "/rfq_demo_en.mp4");
 
     // Homepage Florin testimonial video is mounted
@@ -56,6 +56,7 @@ test.describe("Portfolio Redesign Navigation & Localization", () => {
 
     await expect(page).toHaveURL(/\/ro$/);
     await expect(page.locator("h1")).toContainText("Ofertare automată pentru distribuitori B2B.");
+    await expect(page.locator("#rfq-demo video")).toHaveAttribute("poster", "/images/rfq-demo-poster-ro.jpg");
     await expect(page.locator("#rfq-demo video source")).toHaveAttribute("src", "/rfq_demo_ro.mp4");
     await expect(page.locator("#proof video source")).toHaveAttribute("src", "/interviu_romana.mp4");
 
